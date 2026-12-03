@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>나라장터 연구용역 모니터링</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+:root {
+  --paper: #F3F5F8;
+  --sheet: #FFFFFF;
+  --ink: #1B2A41;
+  --ink-2: #56627A;
+  --ink-3: #8792A4;
+  --rule: #DDE2E9;
+  --rule-strong: #C3CAD4;
+  --seal: #C8202F;
+  --seal-wash: #FBEAEC;
+  --warn: #855800;
+  --warn-wash: #FFF4D6;
+  --focus: #2F6FEB;
+  --serif: "Hahmlet Variable", "Hahmlet", "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  --sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --stamp-blend: multiply;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10141A;
+    --sheet: #161B23;
+    --ink: #E4E8EF;
+    --ink-2: #A2ADBE;
+    --ink-3: #6F7B8E;
+    --rule: #28303B;
+    --rule-strong: #38424F;
+    --seal: #FF5C66;
+    --seal-wash: #3A1C21;
+    --warn: #E9B54A;
+    --warn-wash: #2C2411;
+    --focus: #7FA8FF;
+    --stamp-blend: normal;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #10141A;
+  --sheet: #161B23;
+  --ink: #E4E8EF;
+  --ink-2: #A2ADBE;
+  --ink-3: #6F7B8E;
+  --rule: #28303B;
+  --rule-strong: #38424F;
+  --seal: #FF5C66;
+  --seal-wash: #3A1C21;
+  --warn: #E9B54A;
+  --warn-wash: #2C2411;
+  --focus: #7FA8FF;
+  --stamp-blend: normal;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--sans);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+/* 맨 윗줄 */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px 0 0;
+  font-size: 14px; color: var(--ink-2);
+}
+.top .name { font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+.top .fresh { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); flex: none; }
+.dot.warn { background: var(--warn); }
+.dot.error { background: var(--seal); }
+
+/* 안내 띠 */
+.banner { margin: 14px 0 0; padding: 12px 16px; border-radius: 6px; font-size: 14.5px; line-height: 1.55; }
+.banner.warn { background: var(--warn-wash); color: var(--warn); }
+.banner.error { background: var(--seal-wash); color: var(--seal); }
+.banner.info { background: var(--sheet); color: var(--ink-2); border: 1px dashed var(--rule-strong); }
+.banner p { margin: 0; }
+.banner p + p { margin-top: 6px; }
+.banner button { margin-left: 8px; }
+
+/* 머리: 날짜와 한 문장 요약 */
+.head { padding: 34px 0 26px; }
+.today {
+  margin: 0;
+  font: 600 clamp(28px, 4.2vw, 40px)/1.2 var(--serif);
+  letter-spacing: -0.02em;
+}
+.lede { margin: 12px 0 0; max-width: 46em; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+.lede strong { color: var(--ink); font-weight: 600; }
+.lede .hot { color: var(--seal); font-weight: 600; }
+.head-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 6px 14px;
+  border: 1px solid var(--rule-strong); border-radius: 999px;
+  background: var(--sheet); cursor: pointer; font-size: 14.5px; line-height: 1.3;
+}
+.btn:hover { border-color: var(--ink-2); }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--sheet); border-color: var(--ink); }
+.linkish { border: 0; background: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: inherit; font-size: inherit; }
+.linkish.clear-new { font-size: 14px; color: var(--ink-2); align-self: center; margin-left: 4px; }
+
+/* 장부 */
+.sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; }
+.controls { padding: 6px 22px 16px; border-bottom: 1px solid var(--rule); }
+.tabs { display: flex; gap: 26px; border-bottom: 1px solid var(--rule); margin: 0 -22px; padding: 0 22px; }
+.tab {
+  position: relative; border: 0; background: none; cursor: pointer;
+  padding: 14px 0 12px; font-size: 16px; font-weight: 500; color: var(--ink-2);
+}
+.tab .n { font-variant-numeric: tabular-nums; margin-left: 4px; color: var(--ink-3); font-weight: 400; }
+.tab[aria-selected="true"] { color: var(--ink); }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); }
+.tab[aria-selected="true"] .n { color: var(--ink-2); }
+
+.ftoggle { display: none; }
+.row1 { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.search { flex: 1 1 260px; position: relative; }
+.search input {
+  width: 100%; min-height: 40px; padding: 8px 12px 8px 36px;
+  border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--paper);
+}
+.search input::placeholder { color: var(--ink-3); }
+.search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--ink-3); }
+select {
+  min-height: 40px; padding: 6px 30px 6px 12px; border: 1px solid var(--rule-strong); border-radius: 8px;
+  background: var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238792A4'/%3E%3C/svg%3E") no-repeat right 11px center;
+  -webkit-appearance: none; appearance: none; cursor: pointer; max-width: 100%;
+}
+.kws { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip {
+  border: 1px solid var(--rule-strong); border-radius: 999px; background: none; cursor: pointer;
+  padding: 3px 11px; font-size: 14px; line-height: 1.5; color: var(--ink-2);
+}
+.chip.must { color: var(--ink); font-weight: 500; }
+.chip .n { font-variant-numeric: tabular-nums; color: var(--ink-3); margin-left: 3px; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--sheet); }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .75; }
+.row2 { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-top: 14px; font-size: 14.5px; color: var(--ink-2); }
+.row2 label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.row2 input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--ink); margin: 0; }
+.row2 .spacer { flex: 1; }
+
+.count { padding: 12px 22px; font-size: 14px; color: var(--ink-2); border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.cols { display: grid; grid-template-columns: 92px minmax(0, 1fr) 132px; gap: 0 22px; padding: 10px 22px; font-size: 13px; color: var(--ink-3); border-bottom: 1px solid var(--rule); }
+.cols span:last-child { text-align: right; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.entry {
+  position: relative;
+  display: grid; grid-template-columns: 92px minmax(0, 1fr) 132px; gap: 0 22px;
+  padding: 20px 22px 18px; border-bottom: 1px solid var(--rule);
+}
+.entry:last-child { border-bottom: 0; }
+.entry.dim .title, .entry.dim .who, .entry.dim .due b { color: var(--ink-3); }
+.when { font-variant-numeric: tabular-nums; line-height: 1.35; padding-top: 3px; position: relative; }
+.when .md { display: block; font-weight: 600; font-size: 16px; }
+.when .hm { display: block; font-size: 13.5px; color: var(--ink-2); }
+
+.main { min-width: 0; }
+.title-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.title {
+  font: 600 19px/1.45 var(--serif); letter-spacing: -0.015em; color: var(--ink);
+  text-decoration: none;
+}
+a.title:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.tag {
+  display: inline-block; flex: none; padding: 0 7px; border: 1px solid var(--ink-2); border-radius: 4px;
+  font: 500 13px/1.55 var(--sans); color: var(--ink-2); transform: translateY(-2px);
+}
+.tag.draft { border-style: dashed; }
+.tag.red { border-color: var(--seal); color: var(--seal); }
+.who { margin-top: 5px; font-size: 15px; color: var(--ink); }
+.who .via { color: var(--ink-2); margin-left: 10px; font-size: 14px; }
+.facts { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+.facts b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.facts .num { font-variant-numeric: tabular-nums; }
+.note { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+.note.red { color: var(--seal); }
+.foot-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; font-size: 13.5px; }
+.why { display: flex; flex-wrap: wrap; gap: 6px; }
+.why button {
+  border: 0; cursor: pointer; padding: 1px 9px; border-radius: 4px;
+  background: var(--paper); color: var(--ink-2); font-size: 13px; line-height: 1.6;
+}
+.why button.ag { box-shadow: inset 0 0 0 1px var(--rule-strong); background: none; }
+.why button.mk { color: var(--ink); font-weight: 500; }
+.files { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.files a { color: var(--ink-2); text-underline-offset: 3px; }
+.files a:hover { color: var(--ink); }
+.tools { display: flex; gap: 12px; margin-left: auto; color: var(--ink-2); }
+.tools button { border: 0; background: none; cursor: pointer; padding: 2px 0; color: inherit; font-size: 13.5px; }
+.tools button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.star[aria-pressed="true"] { color: var(--seal); }
+
+.due { text-align: right; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.due b { display: block; font: 600 24px/1.15 var(--sans); letter-spacing: -0.02em; }
+.due .lbl { display: block; font-size: 13px; color: var(--ink-3); margin-bottom: 1px; }
+.due .at { display: block; font-size: 13.5px; color: var(--ink-2); margin-top: 3px; }
+.due.soon b { color: var(--seal); }
+.due.over b { color: var(--ink-3); font-size: 18px; }
+.due.small b { font-size: 18px; }
+
+/* 신규 인주 도장 */
+.stamp {
+  position: absolute; left: 22px; top: 74px;
+  width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-content: center; text-align: center;
+  color: var(--seal);
+  border: 2px solid var(--seal);
+  box-shadow: inset 0 0 0 3px var(--sheet), inset 0 0 0 4.5px var(--seal);
+  transform: rotate(-14deg);
+  mix-blend-mode: var(--stamp-blend);
+  opacity: .9;
+  pointer-events: none;
+  font: 700 14px/1.05 var(--sans); letter-spacing: .08em;
+}
+.stamp small { display: block; font: 600 10px/1.2 var(--sans); letter-spacing: 0; margin-top: 2px; }
+.stamp.press { animation: press .34s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes press {
+  from { opacity: 0; transform: rotate(-24deg) scale(1.7); }
+  to { opacity: .9; transform: rotate(-14deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .stamp.press { animation: none; } }
+
+.empty { padding: 48px 22px 52px; text-align: center; color: var(--ink-2); }
+.empty p { margin: 0 auto; max-width: 34em; }
+.empty p + p { margin-top: 10px; }
+
+/* 아래쪽 */
+.foot { padding: 34px 0 60px; font-size: 14.5px; color: var(--ink-2); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px 48px; }
+.foot h2 { margin: 0 0 10px; font: 600 17px/1.4 var(--serif); color: var(--ink); letter-spacing: -0.01em; }
+.foot dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; }
+.foot dt { color: var(--ink); font-weight: 500; }
+.foot dd { margin: 0; }
+.foot .hint { margin: 12px 0 0; font-size: 13.5px; }
+.foot .src { margin: 0; font-size: 13.5px; line-height: 1.7; }
+.foot .years { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: var(--ink); color: var(--sheet); padding: 9px 16px; border-radius: 999px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.toast.show { opacity: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 14px; }
+  .head { padding: 24px 2px 20px; }
+  .lede { font-size: 16px; }
+  .controls { padding: 4px 16px 14px; }
+  .tabs { margin: 0 -16px; padding: 0 16px; gap: 22px; }
+  .count { padding: 10px 16px; }
+  .ftoggle { display: inline-flex; margin-top: 12px; }
+  .filters { display: none; }
+  .controls.open .filters { display: block; }
+  .row1 select { flex: 1 1 40%; }
+  .cols { display: none; }
+  .entry { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 16px 16px 16px; }
+  .when { grid-column: 1; grid-row: 1; padding-top: 0; display: flex; gap: 8px; align-items: baseline; }
+  .when .md, .when .hm { display: inline; font-size: 13.5px; }
+  .when .md::before { content: "게시 "; font-weight: 400; color: var(--ink-2); }
+  .due { grid-column: 2; grid-row: 1 / span 2; }
+  .due b { font-size: 21px; }
+  .main { grid-column: 1 / -1; grid-row: 3; margin-top: 4px; }
+  .title { font-size: 18px; }
+  .stamp { left: 144px; top: 8px; width: 48px; height: 48px; font-size: 12px; }
+  .stamp small { font-size: 9px; }
+  .tools { margin-left: 0; }
+  .tools button { padding: 8px 0; }
+  .chip { padding: 6px 12px; }
+  .row2 label { min-height: 36px; }
+  .why button { padding: 4px 10px; }
+  .foot { grid-template-columns: 1fr; padding: 28px 4px 48px; }
+}
+@media print {
+  body { background: #fff; }
+  .controls, .head-actions, .tools, .foot .years, .toast, .banner { display: none !important; }
+  .sheet { border: 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="name" id="siteName">나라장터 연구용역 모니터링</span>
+    <span class="fresh" id="fresh"><span class="dot"></span><span>불러오는 중</span></span>
+  </header>
+  <div id="banners"></div>
+
+  <section class="head" aria-labelledby="today">
+    <h1 class="today" id="today"></h1>
+    <p class="lede" id="lede">공고를 불러오고 있습니다.</p>
+    <div class="head-actions" id="headActions"></div>
+  </section>
+
+  <main class="sheet" id="sheet">
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="공고 종류">
+        <button class="tab" role="tab" data-tab="all" aria-selected="true">전체<span class="n" id="nAll"></span></button>
+        <button class="tab" role="tab" data-tab="bid" aria-selected="false">입찰공고<span class="n" id="nBid"></span></button>
+        <button class="tab" role="tab" data-tab="pre" aria-selected="false">사전규격<span class="n" id="nPre"></span></button>
+      </div>
+      <button class="ftoggle btn" id="ftoggle" type="button" aria-expanded="false" aria-controls="filters">검색·필터</button>
+      <div class="filters" id="filters">
+      <div class="row1">
+        <label class="search">
+          <span class="sr">공고명·기관·공고번호 검색</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="공고명, 기관, 공고번호로 찾기" autocomplete="off">
+        </label>
+        <select id="agency" aria-label="기관"></select>
+        <select id="sort" aria-label="정렬">
+          <option value="posted">게시 최신순</option>
+          <option value="close">마감 임박순</option>
+          <option value="budget">예산 큰 순</option>
+        </select>
+      </div>
+      <div class="kws" id="kws" aria-label="키워드"></div>
+      <div class="row2">
+        <label><input type="checkbox" id="onlyNew"> 새로 들어온 것만</label>
+        <label><input type="checkbox" id="star"> 관심 표시한 것만</label>
+        <label><input type="checkbox" id="closed"> 마감된 공고도 보기</label>
+        <span class="spacer"></span>
+        <button class="linkish" id="csv" type="button">목록 저장(CSV)</button>
+      </div>
+      </div>
+    </div>
+    <div class="count"><span id="count" aria-live="polite"></span><button class="linkish" id="reset" type="button" hidden>조건 지우기</button></div>
+    <div class="cols" aria-hidden="true"><span>게시</span><span>공고</span><span>마감</span></div>
+    <ol class="list" id="list"></ol>
+  </main>
+
+  <footer class="foot" id="foot"></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const DAY = 86400000;
+  const NEW_GAP = 20 * 60 * 1000;      // 이 시간 안에 다시 열면 '새' 표시를 그대로 둔다
+  const STALE_HOURS = 4;               // 갱신이 이만큼 멈추면 안내
+  const SOON_DAYS = 3;
+  const PRE_ACTIVE_DAYS = 30;
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가 환경 */ } },
+  };
+
+  // ---------- 날짜·숫자 ----------
+  const FMT = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", weekday: "short", hourCycle: "h23" });
+  function kst(d) {
+    const p = {};
+    for (const x of FMT.formatToParts(d)) p[x.type] = x.value;
+    return { y: +p.year, m: +p.month, d: +p.day, hh: (p.hour === "24" ? "00" : p.hour).padStart(2, "0"), mm: p.minute.padStart(2, "0"), wd: p.weekday };
+  }
+  const pad = (n) => String(n).padStart(2, "0");
+  const toDate = (v) => { if (!v) return null; const t = Date.parse(v); return isNaN(t) ? null : new Date(t); };
+  const dayNo = (d) => { const k = kst(d); return Math.round(Date.UTC(k.y, k.m - 1, k.d) / DAY); };
+  const md = (d) => { const k = kst(d); return `${pad(k.m)}.${pad(k.d)}`; };
+  const mdw = (d) => { const k = kst(d); return `${pad(k.m)}.${pad(k.d)}(${k.wd})`; };
+  const hm = (d) => { const k = kst(d); return `${k.hh}:${k.mm}`; };
+  const full = (d) => d ? `${mdw(d)} ${hm(d)}` : "";
+  function won(n) {
+    if (!n) return "";
+    if (n >= 1e8) {
+      const eok = Math.floor(n / 1e8), man = Math.floor((n % 1e8) / 1e4);
+      return `${eok.toLocaleString("ko-KR")}억${man ? " " + man.toLocaleString("ko-KR") + "만원" : "원"}`;
+    }
+    if (n >= 1e4) return Math.floor(n / 1e4).toLocaleString("ko-KR") + "만원";
+    return n.toLocaleString("ko-KR") + "원";
+  }
+  const norm = (t) => (t || "").toLowerCase().replace(/[\s·ㆍ•‧∙・.,\-_/\\()[\]{}<>「」『』〈〉《》'"“”‘’:;!?~]+/g, "");
+  const safeUrl = (u) => (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : "";
+
+  function el(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "class") e.className = v;
+      else if (k === "text") e.textContent = v;
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids) if (k !== null && k !== undefined && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+    return e;
+  }
+
+  // ---------- 상태 ----------
+  const view = { tab: "all", q: "", agency: "", kw: "", sort: "posted", closed: false, star: false, onlyNew: false };
+  let DATA = { meta: {}, items: [] }, STATUS = null, ITEMS = [], ARCHIVE = null, BASELINE = 0, FIRST_VISIT = false;
+  let stars = new Set(store.get("g2b-star", []));
+  let pressed = false;
+
+  const DEMO = !!window.G2B_DEMO;
+  function readHash() {
+    if (DEMO) return;
+    const h = new URLSearchParams(location.hash.slice(1));
+    view.tab = ["all", "bid", "pre"].includes(h.get("tab")) ? h.get("tab") : "all";
+    view.q = h.get("q") || "";
+    view.agency = h.get("agency") || "";
+    view.kw = h.get("kw") || "";
+    view.sort = ["posted", "close", "budget"].includes(h.get("sort")) ? h.get("sort") : "posted";
+    view.closed = h.get("closed") === "1";
+    view.star = h.get("star") === "1";
+    view.onlyNew = h.get("new") === "1";
+  }
+  function writeHash() {
+    if (DEMO) return;
+    const h = new URLSearchParams();
+    if (view.tab !== "all") h.set("tab", view.tab);
+    if (view.q) h.set("q", view.q);
+    if (view.agency) h.set("agency", view.agency);
+    if (view.kw) h.set("kw", view.kw);
+    if (view.sort !== "posted") h.set("sort", view.sort);
+    if (view.closed) h.set("closed", "1");
+    if (view.star) h.set("star", "1");
+    if (view.onlyNew) h.set("new", "1");
+    const s = h.toString();
+    history.replaceState(null, "", s ? "#" + s : location.pathname + location.search);
+  }
+
+  // 지난번에 본 데이터 시점을 기준선으로 삼아 '새로 들어온' 공고를 가린다
+  function computeBaseline(savedAt) {
+    const now = Date.now();
+    const cur = toDate(savedAt)?.getTime() || now;
+    let st = store.get("g2b-visit", null);
+    if (!st || typeof st.current !== "number") {
+      FIRST_VISIT = true;
+      st = { baseline: cur - DAY, current: cur, at: now };
+    } else if (now - st.at > NEW_GAP) {
+      st = { baseline: st.current, current: cur, at: now };
+    } else {
+      st = { baseline: st.baseline, current: Math.max(st.current, cur), at: now };
+    }
+    store.set("g2b-visit", st);
+    return st.baseline;
+  }
+  function clearNew() {
+    const cur = toDate(DATA.meta.saved_at)?.getTime() || Date.now();
+    store.set("g2b-visit", { baseline: cur, current: cur, at: Date.now() });
+    BASELINE = cur;
+    prepare();
+    renderAll();
+  }
+
+  function prepare() {
+    const now = Date.now(), today = dayNo(new Date());
+    const src = ARCHIVE ? ARCHIVE.items : DATA.items;
+    const bidIds = new Map(DATA.items.filter((x) => x.k === "bid").map((x) => [x.id, x]));
+    ITEMS = (src || []).map((it) => {
+      const x = { ...it };
+      x.key = `${x.k}:${x.id}`;
+      x.postedD = toDate(x.posted);
+      x.closeD = toDate(x.close);
+      x.seenT = toDate(x.seen)?.getTime() || 0;
+      x.updT = toDate(x.upd)?.getTime() || 0;
+      x.isNew = !ARCHIVE && x.seenT > BASELINE;
+      x.isChanged = !ARCHIVE && !x.isNew && x.updT > BASELINE;
+      x.cancelled = /취소/.test(x.kindnm || "");
+      x.revised = x.k === "bid" && ((x.ord && x.ord !== "000") || /변경|정정/.test(x.kindnm || ""));
+      x.dday = x.closeD ? dayNo(x.closeD) - today : null;
+      if (x.k === "bid") {
+        x.open = !x.cancelled && (x.closeD ? x.closeD.getTime() >= now : (x.postedD ? now - x.postedD.getTime() < PRE_ACTIVE_DAYS * DAY : true));
+      } else {
+        x.linked = (x.bids || []).map((id) => bidIds.get(id) || { id });
+        x.open = !(x.bids && x.bids.length) && (x.postedD ? now - x.postedD.getTime() < PRE_ACTIVE_DAYS * DAY : true);
+      }
+      x.hay = norm([x.title, x.org, x.dem, x.id].join(" "));
+      x.reasons = [...new Set([...(x.m?.a || []), ...(x.m?.mk || []), ...(x.m?.k || [])])];
+      return x;
+    });
+  }
+
+  function passes(x, skip) {
+    if (skip !== "tab" && view.tab !== "all" && x.k !== view.tab) return false;
+    if (!view.closed && !ARCHIVE && !x.open) return false;
+    if (view.star && !stars.has(x.key)) return false;
+    if (view.onlyNew && !(x.isNew || x.isChanged)) return false;
+    if (skip !== "agency" && view.agency) {
+      const a = norm(view.agency);
+      if (!(x.m?.a || []).includes(view.agency) && !norm(x.org).includes(a) && !norm(x.dem).includes(a)) return false;
+    }
+    if (skip !== "kw" && view.kw) {
+      if (!(x.m?.k || []).includes(view.kw) && !(x.m?.mk || []).includes(view.kw) && !x.hay.includes(norm(view.kw))) return false;
+    }
+    if (view.q) {
+      for (const w of view.q.split(/\s+/).filter(Boolean)) if (!x.hay.includes(norm(w))) return false;
+    }
+    return true;
+  }
+
+  function sorted(list) {
+    const by = {
+      posted: (a, b) => (b.postedD?.getTime() || 0) - (a.postedD?.getTime() || 0),
+      close: (a, b) => {
+        const ka = a.k === "bid" && a.open ? a.closeD?.getTime() ?? Infinity : Infinity;
+        const kb = b.k === "bid" && b.open ? b.closeD?.getTime() ?? Infinity : Infinity;
+        if (ka !== kb) return ka - kb;
+        const pa = a.closeD?.getTime() ?? Infinity, pb = b.closeD?.getTime() ?? Infinity;
+        return pa - pb;
+      },
+      budget: (a, b) => (b.budget || b.price || 0) - (a.budget || a.price || 0),
+    }[view.sort];
+    return list.slice().sort((a, b) => by(a, b) || (b.postedD?.getTime() || 0) - (a.postedD?.getTime() || 0));
+  }
+
+  // ---------- 그리기 ----------
+  function renderTop() {
+    const title = DATA.meta.site_title || "나라장터 연구용역 모니터링";
+    document.title = title;
+    $("#siteName").textContent = title;
+    const t = toDate(STATUS?.checked_at) || toDate(DATA.meta.saved_at);
+    const lvl = STATUS?.level || "ok";
+    const fresh = $("#fresh");
+    fresh.replaceChildren(el("span", { class: "dot " + (lvl === "ok" ? "" : lvl), title: lvl === "ok" ? "정상" : lvl === "warn" ? "일부 문제" : "수집 실패" }),
+      el("span", { text: t ? `갱신 ${md(t)} ${hm(t)}` : "아직 갱신 전" }));
+  }
+
+  function renderBanners() {
+    const box = $("#banners");
+    box.replaceChildren();
+    if (window.G2B_DEMO?.notice) box.append(el("div", { class: "banner info" }, el("p", { text: window.G2B_DEMO.notice })));
+    if (ARCHIVE) {
+      box.append(el("div", { class: "banner info" }, el("p", {},
+        `${ARCHIVE.year}년 보관함을 보고 있습니다. 보관 기간이 지난 공고들입니다.`,
+        el("button", { class: "linkish", type: "button", onclick: closeArchive, text: "최근 공고로 돌아가기" }))));
+    }
+    const msgs = (STATUS?.messages || []).filter((m) => m.level !== "ok");
+    if (msgs.length) {
+      const lvl = msgs.some((m) => m.level === "error") ? "error" : "warn";
+      box.append(el("div", { class: "banner " + lvl }, ...msgs.map((m) => el("p", { text: m.text }))));
+    }
+    const t = toDate(STATUS?.checked_at) || toDate(DATA.meta.saved_at);
+    if (t && !window.G2B_DEMO) {
+      const h = (Date.now() - t.getTime()) / 3600000;
+      if (h >= STALE_HOURS) {
+        box.append(el("div", { class: "banner warn" }, el("p", {
+          text: `자동 갱신이 ${Math.floor(h)}시간째 멈춰 있습니다. GitHub 저장소의 Actions 탭에서 Run workflow 를 누르거나, cron-job.org 예약이 켜져 있는지 확인하세요.`,
+        })));
+      }
+    }
+  }
+
+  function renderHead(counts) {
+    const now = new Date(), k = kst(now);
+    const wd = ["일", "월", "화", "수", "목", "금", "토"][new Date(Date.UTC(k.y, k.m - 1, k.d)).getUTCDay()];
+    $("#today").textContent = ARCHIVE ? `${ARCHIVE.year}년 보관함` : `${k.y}년 ${k.m}월 ${k.d}일 ${wd}요일`;
+    const lede = $("#lede"), acts = $("#headActions");
+    lede.replaceChildren();
+    acts.replaceChildren();
+    if (ARCHIVE) { lede.textContent = `보관된 공고 ${ITEMS.length}건입니다.`; return; }
+    if (!DATA.items.length) {
+      lede.textContent = DATA.meta.sources
+        ? "지켜보는 조건에 맞는 공고가 아직 없습니다. 새 공고가 올라오면 여기에 쌓입니다."
+        : "아직 모은 공고가 없습니다. GitHub 저장소의 Actions 탭에서 '나라장터 연구용역 수집·배포'를 실행하면 최근 공고를 모아 옵니다.";
+      return;
+    }
+    const bd = new Date(BASELINE), gap = dayNo(new Date()) - dayNo(bd);
+    const when = gap === 0 ? "오늘" : gap === 1 ? "어제" : `${kst(bd).m}월 ${kst(bd).d}일`;
+    const since = FIRST_VISIT ? "최근 하루 동안" : `${when} ${hm(bd)}에 확인한 뒤로`;
+    const nb = counts.newBid, np = counts.newPre, nc = counts.changed, soon = counts.soon;
+    if (nb || np) {
+      lede.append(since + " ");
+      if (nb) lede.append(el("strong", { class: "hot", text: `새 입찰공고 ${nb}건` }));
+      if (nb && np) lede.append("과 ");
+      if (np) lede.append(el("strong", { class: "hot", text: `새 사전규격 ${np}건` }));
+      lede.append("이 들어왔습니다.");
+    } else {
+      lede.append(since + " 새로 들어온 공고는 없습니다.");
+    }
+    if (nc) { lede.append(" 정정된 공고도 "); lede.append(el("strong", { text: `${nc}건` })); lede.append(" 있습니다."); }
+    if (soon) { lede.append(" 마감까지 3일 안 남은 공고가 "); lede.append(el("strong", { text: `${soon}건` })); lede.append(" 있습니다."); }
+    if (nb || np || nc) {
+      acts.append(el("button", { class: "btn", type: "button", "aria-pressed": String(view.onlyNew), onclick: () => { view.onlyNew = !view.onlyNew; sync(); } }, "새로 들어온 것만 보기"));
+    }
+    if (soon) {
+      acts.append(el("button", { class: "btn", type: "button", "aria-pressed": String(view.sort === "close"), onclick: () => { view.sort = view.sort === "close" ? "posted" : "close"; sync(); } }, "마감 임박순으로 보기"));
+    }
+    if (nb || np || nc) acts.append(el("button", { class: "linkish clear-new", type: "button", onclick: clearNew, text: "새 표시 지우기" }));
+  }
+
+  function renderControls() {
+    for (const b of document.querySelectorAll(".tab")) b.setAttribute("aria-selected", String(b.dataset.tab === view.tab));
+    const base = ITEMS.filter((x) => passes(x, "tab"));
+    $("#nAll").textContent = base.length;
+    $("#nBid").textContent = base.filter((x) => x.k === "bid").length;
+    $("#nPre").textContent = base.filter((x) => x.k === "pre").length;
+    if ($("#q").value !== view.q) $("#q").value = view.q;
+    $("#sort").value = view.sort;
+    $("#closed").checked = view.closed;
+    $("#star").checked = view.star;
+    $("#onlyNew").checked = view.onlyNew;
+    $("#closed").disabled = !!ARCHIVE;
+    const nOn = [view.q, view.agency, view.kw, view.star, view.onlyNew, view.closed, view.sort !== "posted"].filter(Boolean).length;
+    $("#ftoggle").textContent = nOn ? `검색·필터 (${nOn}개 적용 중)` : "검색·필터";
+
+    // 기관: 지켜보는 기관 중 지금 목록에 있는 곳
+    const pool = ITEMS.filter((x) => passes(x, "agency"));
+    const watchA = (DATA.meta.watch?.agencies || []).map((a) => a.replace(/^=/, ""));
+    const ag = $("#agency");
+    const opts = [el("option", { value: "", text: "모든 기관" })];
+    for (const a of watchA) {
+      const n = pool.filter((x) => (x.m?.a || []).includes(a)).length;
+      if (n || view.agency === a) opts.push(el("option", { value: a, text: `${a} ${n}` }));
+    }
+    ag.replaceChildren(...opts);
+    ag.value = view.agency;
+
+    // 키워드 칩
+    const kpool = ITEMS.filter((x) => passes(x, "kw"));
+    const must = DATA.meta.watch?.must_keywords || [], kws = DATA.meta.watch?.keywords || [];
+    const chips = [];
+    for (const [list, cls] of [[must, "mk"], [kws, "k"]]) {
+      for (const w of list) {
+        const n = kpool.filter((x) => (x.m?.[cls] || []).includes(w)).length;
+        if (!n && view.kw !== w) continue;
+        chips.push(el("button", {
+          class: "chip" + (cls === "mk" ? " must" : ""), type: "button", "aria-pressed": String(view.kw === w),
+          onclick: () => { view.kw = view.kw === w ? "" : w; sync(); },
+        }, w, el("span", { class: "n", text: n })));
+      }
+    }
+    $("#kws").replaceChildren(...chips);
+    $("#kws").hidden = !chips.length;
+  }
+
+  function dueCell(x) {
+    if (x.k === "pre") {
+      if (x.linked && x.linked.length) {
+        return el("div", { class: "due small" }, el("span", { class: "lbl", text: "본공고" }), el("b", { text: "나옴" }));
+      }
+      if (!x.closeD) return el("div", { class: "due small" }, el("b", { text: "-" }));
+      const d = x.dday, past = x.closeD.getTime() < Date.now();
+      return el("div", { class: "due small" + (past ? " over" : d <= SOON_DAYS ? " soon" : "") },
+        el("span", { class: "lbl", text: "의견 마감" }),
+        el("b", { text: past ? "지남" : d === 0 ? "오늘" : `D-${d}` }),
+        el("span", { class: "at", text: full(x.closeD) }));
+    }
+    if (x.cancelled) return el("div", { class: "due over" }, el("b", { text: "취소" }));
+    if (!x.closeD) return el("div", { class: "due" }, el("b", { text: "-" }));
+    const past = x.closeD.getTime() < Date.now(), d = x.dday;
+    return el("div", { class: "due" + (past ? " over" : d <= SOON_DAYS ? " soon" : "") },
+      el("b", { text: past ? "마감" : d === 0 ? "오늘" : `D-${d}` }),
+      el("span", { class: "at", text: full(x.closeD) }));
+  }
+
+  function entry(x, i) {
+    const li = el("li", { class: "entry" + (x.open || ARCHIVE ? "" : " dim"), id: "e-" + x.key.replace(/[^\w-]/g, "_") });
+    const when = el("div", { class: "when" },
+      el("span", { class: "md", text: x.postedD ? md(x.postedD) : "-" }),
+      el("span", { class: "hm", text: x.postedD ? hm(x.postedD) : "" }));
+    li.append(when);
+
+    const main = el("div", { class: "main" });
+    const tl = el("div", { class: "title-line" });
+    if (x.k === "pre") tl.append(el("span", { class: "tag draft", text: "사전규격" }));
+    if (x.cancelled) tl.append(el("span", { class: "tag red", text: "취소" }));
+    else if (x.revised) tl.append(el("span", { class: "tag" + (x.isChanged ? " red" : ""), text: x.isChanged ? "새로 정정" : "정정" }));
+    if (x.re) tl.append(el("span", { class: "tag", text: "재공고" }));
+    const url = safeUrl(x.url);
+    tl.append(url ? el("a", { class: "title", href: url, target: "_blank", rel: "noopener noreferrer", text: x.title }) : el("span", { class: "title", text: x.title }));
+    main.append(tl);
+
+    const dem = x.dem || x.org || "";
+    const who = el("div", { class: "who", text: dem });
+    if (x.org && x.org !== dem) who.append(el("span", { class: "via", text: `${x.k === "pre" ? "발주" : "공고"} ${x.org}` }));
+    main.append(who);
+
+    const facts = el("div", { class: "facts" });
+    if (x.budget) facts.append(el("span", {}, "배정예산 ", el("b", { text: won(x.budget) })));
+    else if (x.price) facts.append(el("span", {}, "추정가격 ", el("b", { text: won(x.price) })));
+    const method = [x.method, x.award].filter(Boolean).join(", ");
+    if (method) facts.append(el("span", { text: method }));
+    facts.append(el("span", { class: "num", text: `${x.k === "pre" ? "등록번호" : "공고번호"} ${x.id}${x.k === "bid" && x.ord ? "-" + x.ord : ""}` }));
+    main.append(facts);
+
+    if (x.k === "bid" && x.pc && x.closeD) main.append(el("div", { class: "note" + (x.isChanged ? " red" : ""), text: `마감이 ${full(toDate(x.pc))}에서 ${full(x.closeD)}로 바뀌었습니다.` }));
+    if (x.k === "bid" && x.revised && x.posted0 && x.posted0 !== x.posted && toDate(x.posted0)) main.append(el("div", { class: "note", text: `처음 공고 ${full(toDate(x.posted0))}, 정정 공고 ${full(x.postedD)}` }));
+    if (x.k === "bid" && x.why && typeof x.why === "string") main.append(el("div", { class: "note", text: "정정 사유: " + x.why }));
+    if (x.k === "bid" && x.pre) {
+      const p = ITEMS.find((y) => y.k === "pre" && y.id === x.pre) || DATA.items.find((y) => y.k === "pre" && y.id === x.pre);
+      if (p) main.append(el("div", { class: "note" }, "사전규격으로 먼저 공개되었던 공고입니다. ",
+        el("button", { class: "linkish", type: "button", onclick: () => { view.tab = "all"; view.q = p.id; view.closed = true; sync(); }, text: "사전규격 보기" })));
+    }
+    if (x.k === "pre" && x.linked && x.linked.length) {
+      const n = el("div", { class: "note" }, "본공고가 올라왔습니다: ");
+      x.linked.forEach((b, j) => {
+        if (j) n.append(", ");
+        if (b.title) n.append(el("button", { class: "linkish", type: "button", onclick: () => { view.tab = "all"; view.q = b.id; view.closed = true; sync(); }, text: b.id }));
+        else n.append(el("a", { href: `https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=${encodeURIComponent(b.id)}&bidPbancOrd=000`, target: "_blank", rel: "noopener noreferrer", text: b.id }));
+      });
+      main.append(n);
+    }
+
+    const foot = el("div", { class: "foot-line" });
+    const why = el("div", { class: "why", "aria-label": "잡힌 이유" });
+    for (const a of x.m?.a || []) why.append(el("button", { type: "button", class: "ag", title: "이 기관만 보기", onclick: () => { view.agency = a; sync(); }, text: a }));
+    for (const w of x.m?.mk || []) why.append(el("button", { type: "button", class: "mk", title: "이 키워드만 보기", onclick: () => { view.kw = w; sync(); }, text: w }));
+    for (const w of x.m?.k || []) why.append(el("button", { type: "button", title: "이 키워드만 보기", onclick: () => { view.kw = w; sync(); }, text: w }));
+    foot.append(why);
+    const files = el("div", { class: "files" });
+    for (const f of (x.files || []).slice(0, 4)) {
+      const u = safeUrl(f.u);
+      if (u) files.append(el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: f.n || "첨부" }));
+    }
+    if (files.childNodes.length) foot.append(files);
+    const tools = el("div", { class: "tools" });
+    tools.append(el("button", { type: "button", onclick: () => copy(x.k === "bid" && x.ord ? `${x.id}-${x.ord}` : x.id), text: "번호 복사" }));
+    const on = stars.has(x.key);
+    tools.append(el("button", {
+      type: "button", class: "star", "aria-pressed": String(on), "aria-label": on ? "관심 표시 해제" : "관심 표시",
+      onclick: (ev) => { toggleStar(x.key); const b = ev.currentTarget; const now = stars.has(x.key); b.setAttribute("aria-pressed", String(now)); b.textContent = now ? "★ 관심" : "☆ 관심"; if (view.star) render(); },
+      text: on ? "★ 관심" : "☆ 관심",
+    }));
+    foot.append(tools);
+    main.append(foot);
+    li.append(main, dueCell(x));
+
+    if (x.isNew) {
+      const s = el("span", { class: "stamp" + (pressed ? "" : " press"), "aria-hidden": "true" }, "신규", el("small", { text: x.seenT ? md(new Date(x.seenT)) : "" }));
+      if (!pressed) s.style.animationDelay = Math.min(i, 6) * 70 + "ms";
+      li.append(s);
+      li.append(el("span", { class: "sr", text: "새로 들어온 공고" }));
+    }
+    return li;
+  }
+
+  function render() {
+    renderControls();
+    const list = sorted(ITEMS.filter((x) => passes(x)));
+    const ol = $("#list");
+    ol.replaceChildren(...list.map(entry));
+    pressed = true;
+    const any = view.q || view.agency || view.kw || view.star || view.onlyNew || view.closed || view.tab !== "all";
+    $("#reset").hidden = !any;
+    $("#count").textContent = `${view.tab === "pre" ? "사전규격" : view.tab === "bid" ? "입찰공고" : "공고"} ${list.length}건${!view.closed && !ARCHIVE ? " (진행 중인 것)" : ""}`;
+    if (!list.length) {
+      const box = el("li", { class: "empty" });
+      if (!ITEMS.length) {
+        box.append(el("p", { text: ARCHIVE ? "보관함이 비어 있습니다." : DATA.meta.sources ? "지켜보는 조건에 맞는 공고가 아직 없습니다." : "아직 모은 공고가 없습니다." }));
+        if (!DATA.meta.sources && !ARCHIVE) box.append(el("p", { text: "GitHub 저장소 Actions 탭에서 수집을 한 번 실행하면 최근 공고가 채워집니다." }));
+      } else {
+        box.append(el("p", { text: "지금 고른 조건에 맞는 공고가 없습니다." }));
+        if (!view.closed && !ARCHIVE) box.append(el("p", {}, el("button", { class: "linkish", type: "button", onclick: () => { view.closed = true; sync(); }, text: "마감된 공고까지 보기" })));
+        box.append(el("p", {}, el("button", { class: "linkish", type: "button", onclick: resetView, text: "조건 지우기" })));
+      }
+      ol.append(box);
+    }
+    return list;
+  }
+
+  function renderFoot() {
+    const w = DATA.meta.watch || {};
+    const f = $("#foot");
+    f.replaceChildren();
+    const left = el("div", {});
+    left.append(el("h2", { text: "지켜보는 조건" }));
+    const dl = el("dl");
+    const row = (k, v) => { if (v) dl.append(el("dt", { text: k }), el("dd", { text: v })); };
+    row(`기관 ${(w.agencies || []).length}곳`, (w.agencies || []).join(", "));
+    row("핵심어", (w.must_keywords || []).length ? (w.must_keywords || []).join(", ") + " (공고명에 있으면 무조건)" : "");
+    row("주제어", (w.keywords || []).length ? (w.keywords || []).join(", ") + " (연구 관련 말이 함께 있을 때)" : "");
+    row("연구 관련 말", (w.research_words || []).join(", "));
+    row("제외어", (w.exclude_words || []).join(", "));
+    left.append(dl);
+    const m = location.hostname.match(/^([\w-]+)\.github\.io$/);
+    const repo = location.pathname.split("/").filter(Boolean)[0];
+    if (m && repo) {
+      left.append(el("p", { class: "hint" }, "조건은 GitHub 저장소의 config.json 에서 바꿉니다. ",
+        el("a", { href: `https://github.com/${m[1]}/${repo}/edit/main/config.json`, target: "_blank", rel: "noopener noreferrer", text: "config.json 고치기" }),
+        " 저장하면 몇 분 뒤 새 조건으로 최근 공고를 다시 훑습니다."));
+    } else {
+      left.append(el("p", { class: "hint", text: "조건은 GitHub 저장소의 config.json 에서 바꿉니다. 저장하면 몇 분 뒤 새 조건으로 최근 공고를 다시 훑습니다." }));
+    }
+    f.append(left);
+
+    const right = el("div", {});
+    const years = DATA.meta.archives || [];
+    if (years.length) {
+      right.append(el("h2", { text: "보관함" }));
+      const ys = el("div", { class: "years" });
+      for (const y of years) ys.append(el("button", { class: "btn", type: "button", "aria-pressed": String(ARCHIVE?.year === y), onclick: () => openArchive(y), text: `${y}년` }));
+      right.append(ys);
+    }
+    right.append(el("h2", { text: "자료 출처" }));
+    const lb = DATA.meta.lookback_days, kd = DATA.meta.keep_days;
+    right.append(el("p", { class: "src", text:
+      `공공데이터포털의 조달청 나라장터 입찰공고정보서비스와 사전규격정보서비스에서 용역 공고를 받아 옵니다.` +
+      (kd ? ` 마감이나 게시가 ${kd}일 지난 공고는 보관함으로 옮깁니다.` : "") +
+      ` 입찰 전에는 나라장터 원문과 첨부 문서를 꼭 확인하세요.` }));
+    f.append(right);
+  }
+
+  function counts() {
+    const c = { newBid: 0, newPre: 0, changed: 0, soon: 0 };
+    for (const x of ITEMS) {
+      if (x.isNew && x.k === "bid") c.newBid++;
+      if (x.isNew && x.k === "pre") c.newPre++;
+      if (x.isChanged) c.changed++;
+      if (x.k === "bid" && x.open && x.dday !== null && x.dday <= SOON_DAYS) c.soon++;
+    }
+    return c;
+  }
+
+  function renderAll() {
+    renderTop();
+    renderBanners();
+    renderHead(counts());
+    render();
+    renderFoot();
+  }
+  function sync() { writeHash(); renderHead(counts()); render(); }
+  function resetView() { Object.assign(view, { tab: "all", q: "", agency: "", kw: "", closed: false, star: false, onlyNew: false }); sync(); }
+
+  function toggleStar(key) {
+    if (stars.has(key)) stars.delete(key); else stars.add(key);
+    store.set("g2b-star", [...stars]);
+  }
+
+  let toastTimer = 0;
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); toast(`${text} 복사했습니다`); return; } catch (e) { /* 아래 방법으로 */ }
+    const ta = el("textarea", { style: "position:fixed;opacity:0" });
+    ta.value = text; document.body.append(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove();
+    toast(ok ? `${text} 복사했습니다` : `복사하지 못했습니다: ${text}`);
+  }
+
+  function downloadCsv() {
+    if (DEMO) { toast("미리보기에서는 파일을 받을 수 없습니다. 설치한 사이트에서는 바로 받아집니다"); return; }
+    const list = sorted(ITEMS.filter((x) => passes(x)));
+    const head = ["구분", "공고번호", "차수", "공고명", "수요기관", "공고기관", "게시일시", "마감일시", "배정예산", "추정가격", "계약방법", "잡힌 이유", "나라장터 주소"];
+    const rows = list.map((x) => [x.k === "bid" ? "입찰공고" : "사전규격", x.id, x.ord || "", x.title, x.dem || "", x.org || "",
+      x.postedD ? `${kst(x.postedD).y}-${md(x.postedD).replace(".", "-")} ${hm(x.postedD)}` : "",
+      x.closeD ? `${kst(x.closeD).y}-${md(x.closeD).replace(".", "-")} ${hm(x.closeD)}` : "",
+      x.budget || "", x.price || "", [x.method, x.award].filter(Boolean).join(" / "), x.reasons.join(" "), safeUrl(x.url)]);
+    const esc = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const csv = "﻿" + [head, ...rows].map((r) => r.map(esc).join(",")).join("\r\n");
+    const a = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })), download: `나라장터_공고_${md(new Date()).replace(".", "")}.csv` });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  async function getJson(path) {
+    const r = await fetch(path + (path.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(path + " " + r.status);
+    return r.json();
+  }
+  function closeArchive() {
+    if (ARCHIVE) view.closed = ARCHIVE.prevClosed;
+    ARCHIVE = null;
+    writeHash();
+    prepare();
+    renderAll();
+  }
+  async function openArchive(year) {
+    try {
+      const d = window.G2B_DEMO?.archives?.[year] || await getJson(`data/archive/${year}.json`);
+      ARCHIVE = { year, items: d.items || [], prevClosed: ARCHIVE ? ARCHIVE.prevClosed : view.closed };
+      view.closed = true;
+      prepare();
+      renderAll();
+      window.scrollTo({ top: 0 });
+    } catch (e) {
+      toast(`${year}년 보관함을 열지 못했습니다`);
+    }
+  }
+
+  function bind() {
+    for (const b of document.querySelectorAll(".tab")) b.addEventListener("click", () => { view.tab = b.dataset.tab; sync(); });
+    let qt = 0;
+    $("#q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { view.q = e.target.value.trim(); sync(); }, 160); });
+    $("#agency").addEventListener("change", (e) => { view.agency = e.target.value; sync(); });
+    $("#sort").addEventListener("change", (e) => { view.sort = e.target.value; sync(); });
+    $("#closed").addEventListener("change", (e) => { view.closed = e.target.checked; sync(); });
+    $("#star").addEventListener("change", (e) => { view.star = e.target.checked; sync(); });
+    $("#onlyNew").addEventListener("change", (e) => { view.onlyNew = e.target.checked; sync(); });
+    $("#reset").addEventListener("click", resetView);
+    $("#ftoggle").addEventListener("click", () => {
+      const c = document.querySelector(".controls"), open = !c.classList.contains("open");
+      c.classList.toggle("open", open);
+      $("#ftoggle").setAttribute("aria-expanded", String(open));
+    });
+    $("#csv").addEventListener("click", downloadCsv);
+    window.addEventListener("hashchange", () => { readHash(); renderHead(counts()); render(); });
+  }
+
+  async function start() {
+    readHash();
+    bind();
+    try {
+      if (window.G2B_DEMO) {
+        DATA = window.G2B_DEMO.notices;
+        STATUS = window.G2B_DEMO.status || null;
+      } else {
+        const [d, s] = await Promise.allSettled([getJson("data/notices.json"), getJson("data/status.json")]);
+        if (d.status === "fulfilled") DATA = d.value;
+        if (s.status === "fulfilled") STATUS = s.value;
+        if (d.status !== "fulfilled" && s.status !== "fulfilled") throw new Error("데이터 없음");
+      }
+    } catch (e) {
+      DATA = { meta: {}, items: [] };
+    }
+    DATA.meta = DATA.meta || {};
+    DATA.items = Array.isArray(DATA.items) ? DATA.items : [];
+    BASELINE = window.G2B_DEMO?.baseline ? Date.parse(window.G2B_DEMO.baseline) : computeBaseline(DATA.meta.saved_at);
+    if (window.G2B_DEMO?.baseline) FIRST_VISIT = false;
+    prepare();
+    renderAll();
+  }
+  start();
+})();
+</script>
+</body>
+</html>
