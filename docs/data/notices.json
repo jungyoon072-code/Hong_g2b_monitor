@@ -5,16 +5,16 @@
  "config_hash": "05cd50120194",
  "keep_days": 90,
  "lookback_days": 30,
- "saved_at": "2026-12-04T12:00+09:00",
+ "saved_at": "2026-12-04T17:00+09:00",
  "site_title": "나라장터 연구용역 모니터링",
  "sources": {
   "bid": {
    "api": "/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02|ServiceKey",
-   "until": "2026-12-04T12:00+09:00"
+   "until": "2026-12-04T17:00+09:00"
   },
   "pre": {
    "api": "/1230000/ao/HrcspSsstndrdInfoService/getPublicPrcureThngInfoServc|ServiceKey",
-   "until": "2026-12-04T12:00+09:00"
+   "until": "2026-12-04T17:00+09:00"
   }
  },
  "version": 1,
@@ -74,6 +74,7 @@
  }
 },
 "items": [
+{"bids":[],"budget":201830000,"chg":"2026-12-04T16:17+09:00","close":"2026-12-09T23:59+09:00","cls":[],"dem":"성평등가족부","files":[{"n":"규격서 1","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00312019&fileType=BFDTL&fileSeq=1"}],"id":"R26BD00312019","k":"pre","m":{"a":["성평등가족부"],"k":[],"mk":[]},"org":"조달청 서울지방조달청","pc":"","posted":"2026-12-04T16:17+09:00","seen":"2026-12-04T17:00+09:00","sw":false,"title":"청소년지도자 처우개선 실태조사","upd":"","url":"https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo=R26BD00312019"},
 {"bids":[],"budget":586056090,"chg":"2026-12-03T09:13+09:00","close":"2026-12-08T23:59+09:00","cls":[],"dem":"교육부 국립특수교육원","files":[{"n":"규격서 1","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00310787&fileType=BFDTL&fileSeq=1"}],"id":"R26BD00310787","k":"pre","m":{"a":["교육부"],"k":[],"mk":[]},"org":"조달청","pc":"","posted":"2026-12-03T09:13+09:00","seen":"2026-12-03T09:13+09:00","sw":false,"title":"영유아 특수교육 선별 및 진단·평가 도구 개발(1년차)","upd":"","url":"https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo=R26BD00310787"},
 {"bids":[],"budget":100000000,"chg":"2026-12-02T20:43+09:00","close":"2026-12-07T23:59+09:00","cls":[],"dem":"성평등가족부","files":[{"n":"규격서 1","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00310738&fileType=BFDTL&fileSeq=1"}],"id":"R26BD00310738","k":"pre","m":{"a":["성평등가족부"],"k":[],"mk":[]},"org":"성평등가족부","pc":"","posted":"2026-12-02T20:43+09:00","seen":"2026-12-02T20:43+09:00","sw":false,"title":"제8차 청소년정책기본계획(2028~2032) 수립 연구","upd":"","url":"https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo=R26BD00310738"},
 {"award":"협상에의한계약-협상에 의한 낙찰자 결정","budget":81021600,"close":"2026-12-14T10:00+09:00","cls":["연구조사서비스","학술연구서비스","기타연구조사서비스","일반용역"],"dem":"국가인권위원회","files":[{"n":"공고서","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872278&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"},{"n":"2. 제안요청서(2027년 뉴스 저작물 이용 및 기사 스크랩 대행 사업)_수정.hwpx","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872278&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"},{"n":"3. 입찰참가자격확인서 및 청렴계약서(양식).hwpx","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872278&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"},{"n":"1. 재공고문(2027년 뉴스 저작물 이용 및 기사 스크랩 대행 사업).pdf","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01872278&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"}],"id":"R26BK01872278","k":"bid","kindnm":"재공고","m":{"a":["국가인권위원회"],"k":[],"mk":[]},"method":"제한경쟁","open":"2026-12-14T11:00+09:00","ord":"000","org":"국가인권위원회","pc":"","posted":"2026-12-02T10:39+09:00","posted0":"2026-12-02T10:39+09:00","pre":"R26BD00293585","price":73656000,"re":true,"seen":"2026-12-02T10:39+09:00","title":"2027년 뉴스 저작물 이용 및 기사 스크랩 대행 사업","upd":"","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01872278&bidPbancOrd=000","why":""},
