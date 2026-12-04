@@ -9,16 +9,16 @@
  ],
  "counts": {
   "bid": {
-   "fetched": 845,
-   "unique": 811,
+   "fetched": 238,
+   "unique": 232,
    "new": 0,
    "updated": 0,
    "dropped": 0,
    "kept": 56
   },
   "pre": {
-   "fetched": 408,
-   "unique": 408,
+   "fetched": 142,
+   "unique": 142,
    "new": 0,
    "updated": 0,
    "dropped": 0,
