@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-05T15:00+09:00",
+ "checked_at": "2026-12-05T16:00+09:00",
  "level": "ok",
  "messages": [
   {
@@ -17,8 +17,8 @@
    "kept": 56
   },
   "pre": {
-   "fetched": 5,
-   "unique": 5,
+   "fetched": 6,
+   "unique": 6,
    "new": 0,
    "updated": 0,
    "dropped": 0,
@@ -27,10 +27,10 @@
  },
  "sources": {
   "bid": {
-   "until": "2026-12-05T15:00+09:00"
+   "until": "2026-12-05T16:00+09:00"
   },
   "pre": {
-   "until": "2026-12-05T15:00+09:00"
+   "until": "2026-12-05T16:00+09:00"
   }
  },
  "mode": "collect",
