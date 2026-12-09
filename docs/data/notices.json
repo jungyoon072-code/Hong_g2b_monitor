@@ -5,16 +5,16 @@
  "config_hash": "05cd50120194",
  "keep_days": 90,
  "lookback_days": 30,
- "saved_at": "2026-12-09T16:00+09:00",
+ "saved_at": "2026-12-09T22:00+09:00",
  "site_title": "나라장터 연구용역 모니터링",
  "sources": {
   "bid": {
    "api": "/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02|ServiceKey",
-   "until": "2026-12-09T16:00+09:00"
+   "until": "2026-12-09T22:00+09:00"
   },
   "pre": {
    "api": "/1230000/ao/HrcspSsstndrdInfoService/getPublicPrcureThngInfoServc|ServiceKey",
-   "until": "2026-12-09T16:00+09:00"
+   "until": "2026-12-09T22:00+09:00"
   }
  },
  "version": 1,
