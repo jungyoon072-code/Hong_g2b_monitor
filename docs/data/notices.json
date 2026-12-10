@@ -5,16 +5,16 @@
  "config_hash": "05cd50120194",
  "keep_days": 90,
  "lookback_days": 30,
- "saved_at": "2026-12-10T08:00+09:00",
+ "saved_at": "2026-12-10T11:00+09:00",
  "site_title": "나라장터 연구용역 모니터링",
  "sources": {
   "bid": {
    "api": "/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02|ServiceKey",
-   "until": "2026-12-10T08:00+09:00"
+   "until": "2026-12-10T11:00+09:00"
   },
   "pre": {
    "api": "/1230000/ao/HrcspSsstndrdInfoService/getPublicPrcureThngInfoServc|ServiceKey",
-   "until": "2026-12-10T08:00+09:00"
+   "until": "2026-12-10T11:00+09:00"
   }
  },
  "version": 1,
@@ -74,6 +74,7 @@
  }
 },
 "items": [
+{"award":"수의시담-일반경쟁->수의","budget":160316880,"close":"2026-12-21T10:00+09:00","cls":["연구조사서비스","학술연구서비스","보건복지연구조사서비스","일반용역"],"dem":"성평등가족부","files":[],"id":"R26BK01894060","k":"bid","kindnm":"재공고","m":{"a":["성평등가족부"],"k":[],"mk":[]},"method":"수의계약","open":"2026-12-21T11:00+09:00","ord":"000","org":"조달청 서울지방조달청","pc":"","posted":"2026-12-10T10:34+09:00","posted0":"2026-12-10T10:34+09:00","pre":"R26BD00290088","price":144363636,"re":true,"seen":"2026-12-10T11:00+09:00","title":"2027년 성착취 피해아동·청소년 중앙지원센터 운영","upd":"","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01894060&bidPbancOrd=000","why":""},
 {"bids":[],"budget":307124200,"chg":"2026-12-10T07:54+09:00","close":"2026-12-15T23:59+09:00","cls":[],"dem":"공소청","files":[{"n":"규격서 1","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00314331&fileType=BFDTL&fileSeq=1"}],"id":"R26BD00314331","k":"pre","m":{"a":["공소청"],"k":[],"mk":[]},"org":"조달청 서울지방조달청","pc":"","posted":"2026-12-10T07:54+09:00","seen":"2026-12-10T08:00+09:00","sw":false,"title":"2027년도 형사법무직 5급 승진 관리역량평가 운영","upd":"","url":"https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo=R26BD00314331"},
 {"award":"협상에의한계약-협상에 의한 낙찰자 결정","budget":100000000,"close":"2026-12-22T10:00+09:00","cls":["연구조사서비스","학술연구서비스","보건복지연구조사서비스","일반용역"],"dem":"성평등가족부","files":[{"n":"공고서","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01891471&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"}],"id":"R26BK01891471","k":"bid","kindnm":"등록공고","m":{"a":["성평등가족부"],"k":[],"mk":[]},"method":"제한경쟁","open":"2026-12-22T11:00+09:00","ord":"000","org":"성평등가족부","pc":"","posted":"2026-12-09T15:17+09:00","posted0":"2026-12-09T15:17+09:00","pre":"R26BD00310738","price":90909091,"re":false,"seen":"2026-12-09T16:00+09:00","title":"제8차 청소년정책기본계획(2028~2032) 수립 연구","upd":"","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01891471&bidPbancOrd=000","why":""},
 {"award":"적격심사제-추정가격이 고시금액 미만(건축사법에 따른 설계는 1억원 미만)인 기술용역 평가기준","budget":228020000,"close":"2026-12-17T10:00+09:00","cls":["기술용역","설계","교통설계용역","기술용역"],"dem":"경찰청 경기도남부경찰청","files":[{"n":"공고서","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01890831&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=05"},{"n":"R26DC00279506_기술용역입찰설명서_국가_교통영향평가_고시금액미만_지역제한.pdf","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01890831&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=05"},{"n":"1.교통영향평가용역 과업내용서(안)_경기군포경찰서(공고).hwpx","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01890831&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=05"},{"n":"2.교통영향평가용역비 산출서(안)_경기군포경찰서.pdf","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01890831&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=05"}],"id":"R26BK01890831","k":"bid","kindnm":"등록공고","m":{"a":["경찰청"],"k":[],"mk":[]},"method":"제한경쟁","open":"2026-12-17T11:00+09:00","ord":"000","org":"조달청 인천지방조달청","pc":"","posted":"2026-12-09T13:03+09:00","posted0":"2026-12-09T13:03+09:00","pre":"R26BD00294851","price":207290909,"re":false,"seen":"2026-12-09T14:00+09:00","title":"군포경찰서 재건축사업 교통영향평가용역","upd":"","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01890831&bidPbancOrd=000","why":""},
