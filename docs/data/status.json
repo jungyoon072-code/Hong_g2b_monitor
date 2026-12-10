@@ -1,28 +1,24 @@
 {
- "checked_at": "2026-12-10T17:00+09:00",
- "level": "warn",
+ "checked_at": "2026-12-10T18:00+09:00",
+ "level": "ok",
  "messages": [
   {
-   "level": "warn",
-   "text": "입찰공고: 공공데이터포털 서버가 잠시 응답하지 않았습니다(코드 net) 연결 실패(URLError: timed out). 다음 실행 때 빠진 구간부터 이어서 모읍니다."
-  },
-  {
-   "level": "warn",
-   "text": "사전규격: 공공데이터포털 서버가 잠시 응답하지 않았습니다(코드 net) 연결 실패(URLError: timed out). 다음 실행 때 빠진 구간부터 이어서 모읍니다."
+   "level": "ok",
+   "text": "정상 수집"
   }
  ],
  "counts": {
   "bid": {
-   "fetched": 0,
-   "unique": 0,
+   "fetched": 925,
+   "unique": 881,
    "new": 0,
    "updated": 0,
    "dropped": 0,
    "kept": 65
   },
   "pre": {
-   "fetched": 0,
-   "unique": 0,
+   "fetched": 250,
+   "unique": 250,
    "new": 0,
    "updated": 0,
    "dropped": 0,
@@ -31,13 +27,13 @@
  },
  "sources": {
   "bid": {
-   "until": "2026-12-10T16:00+09:00"
+   "until": "2026-12-10T18:00+09:00"
   },
   "pre": {
-   "until": "2026-12-10T16:00+09:00"
+   "until": "2026-12-10T18:00+09:00"
   }
  },
  "mode": "collect",
- "api_calls": 8,
+ "api_calls": 2,
  "new_ids": []
 }
