@@ -5,16 +5,16 @@
  "config_hash": "05cd50120194",
  "keep_days": 90,
  "lookback_days": 30,
- "saved_at": "2026-12-11T19:00+09:00",
+ "saved_at": "2026-12-11T19:54+09:00",
  "site_title": "나라장터 연구용역 모니터링",
  "sources": {
   "bid": {
    "api": "/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02|ServiceKey",
-   "until": "2026-12-11T19:00+09:00"
+   "until": "2026-12-11T19:54+09:00"
   },
   "pre": {
    "api": "/1230000/ao/HrcspSsstndrdInfoService/getPublicPrcureThngInfoServc|ServiceKey",
-   "until": "2026-12-11T19:00+09:00"
+   "until": "2026-12-11T19:54+09:00"
   }
  },
  "version": 1,
@@ -74,6 +74,7 @@
  }
 },
 "items": [
+{"bids":[],"budget":205860400,"chg":"2026-12-11T19:04+09:00","close":"2026-12-16T23:59+09:00","cls":[],"dem":"성평등가족부","files":[{"n":"규격서 1","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00315461&fileType=BFDTL&fileSeq=1"}],"id":"R26BD00315461","k":"pre","m":{"a":["성평등가족부"],"k":[],"mk":[]},"org":"조달청 서울지방조달청","pc":"","posted":"2026-12-11T19:04+09:00","seen":"2026-12-11T19:54+09:00","sw":false,"title":"2027년 특정성별영향평가 운영 위탁사업","upd":"","url":"https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo=R26BD00315461"},
 {"bids":[],"budget":367384040,"chg":"2026-12-11T18:12+09:00","close":"2026-12-16T23:59+09:00","cls":[],"dem":"법무부","files":[{"n":"규격서 1","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00315441&fileType=BFDTL&fileSeq=1"}],"id":"R26BD00315441","k":"pre","m":{"a":["법무부"],"k":[],"mk":[]},"org":"조달청 서울지방조달청","pc":"","posted":"2026-12-11T18:12+09:00","seen":"2026-12-11T19:00+09:00","sw":true,"title":"27년 법무부 주요정보통신기반시설 취약점 분석·평가","upd":"","url":"https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo=R26BD00315441"},
 {"award":"협상에의한계약-협상에 의한 낙찰자 결정","budget":60000000,"close":"2026-12-22T15:00+09:00","cls":["ICT 서비스","ICT사업 컨설팅","정보화전략계획서비스","일반용역"],"dem":"교육부","files":[{"n":"공고서","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01898234&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"},{"n":"제안요청서(2026년도 보육통합정보시스템 개인정보 영향평가).hwpx","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01898234&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"}],"id":"R26BK01898234","k":"bid","kindnm":"재공고","m":{"a":["교육부"],"k":[],"mk":[]},"method":"제한경쟁","open":"2026-12-22T16:00+09:00","ord":"000","org":"교육부","pc":"","posted":"2026-12-11T13:12+09:00","posted0":"2026-12-11T13:12+09:00","pre":"R26BD00305039","price":54545455,"re":true,"seen":"2026-12-11T14:00+09:00","title":"2026년도 보육통합정보시스템 개인정보 영향평가 사업 계약","upd":"","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01898234&bidPbancOrd=000","why":""},
 {"award":"협상에의한계약-협상에 의한 낙찰자 결정","budget":481942800,"close":"2026-12-24T10:00+09:00","cls":["연구조사서비스","학술연구서비스","법제및법무연구조사서비스","일반용역"],"dem":"법무부","files":[{"n":"공고서","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01892134&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"},{"n":"재공고서_1169_국가_일반_수평_공동_법무부.pdf","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01892134&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"}],"id":"R26BK01892134","k":"bid","kindnm":"재공고","m":{"a":["법무부"],"k":["범죄"],"mk":[]},"method":"일반경쟁","open":"2026-12-24T11:00+09:00","ord":"000","org":"조달청 서울지방조달청","pc":"","posted":"2026-12-10T15:37+09:00","posted0":"2026-12-10T15:37+09:00","pre":"R26BD00297889","price":434545455,"re":true,"seen":"2026-12-10T16:00+09:00","title":"2027년 범죄예방 환경개선 사업 지역별 맞춤형 범죄예방 컨설팅 수행","upd":"","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01892134&bidPbancOrd=000","why":""},
