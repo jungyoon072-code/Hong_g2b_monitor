@@ -1,14 +1,10 @@
 {
- "checked_at": "2026-12-17T16:01+09:00",
+ "checked_at": "2026-12-17T16:35+09:00",
  "level": "warn",
  "messages": [
   {
    "level": "warn",
-   "text": "입찰공고: 공공데이터포털 서버가 잠시 응답하지 않았습니다(코드 net) 연결 실패(URLError: timed out). 다음 실행 때 빠진 구간부터 이어서 모읍니다."
-  },
-  {
-   "level": "warn",
-   "text": "사전규격: 공공데이터포털 서버가 잠시 응답하지 않았습니다(코드 net) 연결 실패(URLError: timed out). 다음 실행 때 빠진 구간부터 이어서 모읍니다."
+   "text": "입찰공고·사전규격: 이번 확인(16:35) 때 GitHub 서버에서 공공데이터포털에 접속하지 못했습니다. GitHub 이 배정하는 해외 서버 가운데 일부에서 생기는 일이라, 곧 다른 서버에서 다시 받아 옵니다. 이미 모아 둔 공고는 그대로 보이고, 빠진 시간대는 다시 받아 올 때 채워집니다. (연결 실패(TimeoutError: timed out))"
   }
  ],
  "counts": {
@@ -38,6 +34,11 @@
   }
  },
  "mode": "collect",
- "api_calls": 8,
- "new_ids": []
+ "api_calls": 0,
+ "new_ids": [],
+ "trouble": {
+  "since": "2026-12-17T16:35+09:00",
+  "n": 1
+ },
+ "retry_next": 1
 }
