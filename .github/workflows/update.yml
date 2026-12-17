@@ -1,4 +1,5 @@
 name: 나라장터 연구용역 수집·배포
+run-name: ${{ inputs.attempt > 0 && format('나라장터 연구용역 수집·배포 (다른 서버에서 다시 받기 {0}/2)', inputs.attempt) || '나라장터 연구용역 수집·배포' }}
 
 on:
   workflow_dispatch:
@@ -11,6 +12,10 @@ on:
           - 다시훑기
           - 연결점검
         default: 수집
+      attempt:
+        description: "다른 서버에서 다시 받기 차례 (접속이 안 됐을 때 워크플로가 스스로 1, 2를 씁니다. 그대로 0에 두세요)"
+        type: number
+        default: 0
   schedule:
     # 한국시간 06:11부터 20:11까지 2시간마다. GitHub 사정으로 늦거나 빠질 수 있어 cron-job.org 예약을 함께 쓰길 권합니다.
     - cron: "11 21,23,1,3,5,7,9,11 * * *"
@@ -24,6 +29,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write   # 접속이 안 됐을 때 '다른 서버에서 다시 받기' 실행을 예약하는 데 씁니다
 
 concurrency:
   group: g2b-monitor
@@ -32,13 +38,19 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     env:
       MODE: ${{ inputs.mode || '수집' }}
+      G2B_RETRY_ATTEMPT: ${{ inputs.attempt || 0 }}
     steps:
+      # 다른 서버에서 다시 받는 실행은 앞 실행이 끝난 뒤 1분 쉬었다가 시작합니다.
+      - name: 다시 받기 전 잠시 기다리기
+        if: env.G2B_RETRY_ATTEMPT != '0'
+        run: sleep 60
+
       - name: 저장소 가져오기
         uses: actions/checkout@v7
 
@@ -72,19 +84,81 @@ jobs:
             done
           fi
 
+      # GitHub 이 배정한 서버 가운데 일부(아마존 AWS 쪽)에서는 공공데이터포털에 접속이 되지 않습니다.
+      # 그럴 때는 새 GitHub 서버에서 다시 받도록 예약합니다(정기 실행 1번당 2번까지).
+      # 예약이 되면 이번에는 사이트를 덮어쓰지 않고, 다시 받은 실행이 사이트를 갱신합니다.
+      - name: 다른 서버에서 다시 받기 예약
+        id: retry
+        if: env.MODE != '연결점검' && steps.collect.outputs.retry_needed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT: ${{ steps.collect.outputs.next_attempt }}
+        run: |
+          gh workflow run update.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f mode="$MODE" -f attempt="$NEXT"
+          echo "공공데이터포털에 접속되지 않아 새 GitHub 서버에서 다시 받도록 예약했습니다 (${NEXT}/2번째). 사이트는 그 실행이 갱신합니다."
+
       - name: 사이트 파일 준비
-        if: env.MODE != '연결점검'
+        if: env.MODE != '연결점검' && steps.retry.outcome != 'success'
         uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 
+      # GitHub Pages 쪽 사정으로 배포가 가끔 실패합니다('github-pages 파일을 찾지 못함' 등).
+      # 실패하면 기다렸다가 두 번까지 다시 배포합니다.
       - name: 사이트 배포
         id: deploy
-        if: env.MODE != '연결점검'
+        if: env.MODE != '연결점검' && steps.retry.outcome != 'success'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          timeout: 300000
+
+      - name: 배포 다시 시도 전 1분 기다리기
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - name: 사이트 배포 (두 번째 시도)
+        id: deploy2
+        if: steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          timeout: 300000
+
+      - name: 배포 다시 시도 전 3분 기다리기
+        if: steps.deploy2.outcome == 'failure'
+        run: sleep 180
+
+      - name: 사이트 배포 (세 번째 시도)
+        id: deploy3
+        if: steps.deploy2.outcome == 'failure'
+        continue-on-error: true
         uses: actions/deploy-pages@v5
 
       - name: 결과 확인
-        if: steps.collect.outcome == 'failure'
+        if: ${{ !cancelled() }}
+        env:
+          COLLECT: ${{ steps.collect.outcome }}
+          RETRY: ${{ steps.retry.outcome }}
+          DEPLOY1: ${{ steps.deploy.outcome }}
+          DEPLOY2: ${{ steps.deploy2.outcome }}
+          DEPLOY3: ${{ steps.deploy3.outcome }}
         run: |
-          echo "::error title=수집 문제::'공고 수집' 단계를 열면 원인과 해결 방법이 한국어로 적혀 있습니다. 사이트 위쪽 안내 띠에도 같은 내용이 나옵니다."
-          exit 1
+          fail=0
+          if [ "$COLLECT" = "failure" ]; then
+            echo "::error title=수집 문제::'공고 수집' 단계를 열면 원인과 해결 방법이 한국어로 적혀 있습니다. 사이트 위쪽 안내 띠에도 같은 내용이 나옵니다."
+            fail=1
+          fi
+          if [ "$RETRY" = "success" ]; then
+            echo "::notice title=다른 서버에서 다시 받기::이 GitHub 서버에서는 공공데이터포털에 접속되지 않아 새 서버에서 다시 받도록 예약했습니다. 사이트는 그 실행이 갱신합니다."
+          elif [ "$RETRY" = "failure" ]; then
+            echo "::warning title=다시 받기 예약 실패::새 서버에서 다시 받도록 예약하지 못했습니다. 다음 정기 실행 때 빠진 구간부터 이어서 모읍니다."
+          fi
+          if [ "$DEPLOY1" = "failure" ] && [ "$DEPLOY2" = "failure" ] && [ "$DEPLOY3" = "failure" ]; then
+            echo "::error title=사이트 배포 실패::GitHub Pages 배포가 세 번 모두 실패했습니다. 모은 공고는 저장소에 저장됐고, 다음 실행 때 사이트에 함께 올라갑니다."
+            fail=1
+          elif [ "$DEPLOY1" = "failure" ]; then
+            echo "::notice title=배포 다시 시도::첫 배포가 GitHub Pages 쪽 오류로 실패해 다시 시도했고, 다시 시도한 배포는 성공했습니다."
+          fi
+          exit $fail

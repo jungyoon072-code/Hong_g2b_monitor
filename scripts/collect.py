@@ -20,6 +20,8 @@ import html
 import json
 import os
 import re
+import socket
+import ssl
 import sys
 import time
 import urllib.error
@@ -43,10 +45,19 @@ ROWS = int(os.environ.get("G2B_ROWS", "999"))           # 나라장터 API 한 �
 WINDOW = timedelta(days=5)                               # 조회기간 7일 제한(2026.11.10~) 안쪽으로 나눠 부름
 MIN_WINDOW = timedelta(hours=3)
 OVERLAP = timedelta(hours=6)                             # 늦게 반영되는 공고를 놓치지 않도록 겹쳐 부름
-TIMEOUT = 60
+TIMEOUT = float(os.environ.get("G2B_TIMEOUT", "60"))
 SLEEP = float(os.environ.get("G2B_SLEEP", "0.25"))
 RETRY_WAITS = [float(x) for x in os.environ.get("G2B_RETRY_WAITS", "3,8,20").split(",")]
 MAX_PAGES = 60
+
+# GitHub 이 배정하는 서버 가운데 일부(아마존 AWS 쪽)에서는 공공데이터포털에 아예 접속이 안 될 때가 있다.
+# 그런 서버에서는 몇 분을 다시 시도해도 소용없으므로, 먼저 접속만 짧게 확인하고 안 되면 바로 멈춘다.
+# 그러면 워크플로가 새 서버에서 다시 받아 온다(정기 실행 1번당 MAX_RETRY_RUNS 번까지).
+PROBE_TIMEOUT = float(os.environ.get("G2B_PROBE_TIMEOUT", "10"))
+PROBE_TRIES = int(os.environ.get("G2B_PROBE_TRIES", "3"))
+PROBE_GAP = float(os.environ.get("G2B_PROBE_GAP", "5"))
+MAX_RETRY_RUNS = 2
+ESCALATE_HOURS = 6  # 이만큼 넘게 계속 못 받아 오면 빨간 안내로 올린다
 
 G2B_BID_LINK = "https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo={no}&bidPbancOrd={ord}"
 G2B_PRE_LINK = "https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo={no}"
@@ -526,6 +537,61 @@ def fmt_q(dt: datetime) -> str:
     return dt.astimezone(KST).strftime("%Y%m%d%H%M")
 
 
+def probe_connection() -> str:
+    """공공데이터포털에 접속(연결·보안 연결)만 되는지 짧게 확인한다. 되면 '', 안 되면 까닭.
+
+    막힌 서버에서는 연결 단계에서 시간 초과가 나므로, 여기서 걸리면 API 를 부르지 않고 바로 멈춘다.
+    """
+    u = urllib.parse.urlsplit(API_BASE)
+    host = u.hostname or ""
+    if not host:
+        return ""
+    https = u.scheme == "https"
+    try:
+        port = u.port or (443 if https else 80)
+    except ValueError:
+        return ""
+    # 프록시를 거쳐 나가는 곳(회사망 등)에서는 직접 접속 확인이 맞지 않으니 건너뛴다(GitHub 서버는 해당 없음)
+    if urllib.request.getproxies().get(u.scheme) and not urllib.request.proxy_bypass(host):
+        return ""
+    last = ""
+    for i in range(max(1, PROBE_TRIES)):
+        if i and PROBE_GAP:
+            time.sleep(PROBE_GAP)
+        try:
+            with socket.create_connection((host, port), timeout=PROBE_TIMEOUT) as sock:
+                if https:
+                    with ssl.create_default_context().wrap_socket(sock, server_hostname=host):
+                        pass
+            return ""
+        except ssl.SSLCertVerificationError:
+            return ""  # 접속은 됐다. 인증서 문제는 실제 호출에서 따로 드러난다.
+        except OSError as e:  # 시간 초과·연결 거부·보안 연결 실패 모두 여기로
+            last = f"{type(e).__name__}: {e}"
+    return last
+
+
+def retry_attempt() -> int:
+    """다른 서버에서 다시 받는 실행이면 1, 2 … (정기 실행은 0). 워크플로가 G2B_RETRY_ATTEMPT 로 알려 준다."""
+    try:
+        n = int(float(os.environ.get("G2B_RETRY_ATTEMPT", "0") or 0))
+    except ValueError:
+        n = 0
+    return min(max(n, 0), MAX_RETRY_RUNS)
+
+
+def is_net(e: ApiError) -> bool:
+    return e.category == "temporary" and e.code == "net"
+
+
+def load_prev_status() -> dict:
+    try:
+        d = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
 class SourceFetcher:
     """한 종류(입찰공고/사전규격)를 기간별로 빠짐없이 받아 온다."""
 
@@ -813,6 +879,54 @@ def explain(e: ApiError, source: str, other_ok: bool) -> tuple[str, str]:
     return "warn", f"{label}: 공공데이터포털 서버가 잠시 응답하지 않았습니다{code} {e.msg}. 다음 실행 때 빠진 구간부터 이어서 모읍니다."
 
 
+def when(dt: datetime, now: datetime) -> str:
+    return f"{dt:%H:%M}" if dt.date() == now.date() else f"{dt.month}월 {dt.day}일 {dt:%H:%M}"
+
+
+def trouble_notes(temp: list[str], errors: dict[str, ApiError], trouble: dict, now: datetime,
+                  attempt: int, retry_needed: bool, sources: list[str]) -> list[tuple[str, str]]:
+    """공고를 받아 오지 못한 일을 (수준, 안내)로. 짧으면 노란 안내, ESCALATE_HOURS 넘게 이어지면 빨간 안내."""
+    since = from_iso(trouble.get("since", "")) or now
+    n = int(trouble.get("n") or 1)
+    hours = (now - since).total_seconds() / 3600
+    names = lambda xs: "·".join(SOURCES[x]["label"] for x in xs)  # noqa: E731
+
+    if n >= 2 and hours >= ESCALATE_HOURS:
+        why = []
+        for x in temp:
+            e = errors[x]
+            r = ((f"코드 {e.code} " if e.code and e.code != "net" else "") + (e.msg or "")).strip()
+            if r and r not in why:
+                why.append(r)
+        return [("error",
+                 f"{names(temp)}: {when(since, now)}부터 {int(hours)}시간 넘게(연달아 {n}번) 공공데이터포털에서 공고를 "
+                 "받아 오지 못하고 있습니다. 그동안 새로 올라온 공고는 아직 이 사이트에 없으니, 마감이 급한 공고는 "
+                 "나라장터에서 직접 확인해 주세요. 하루 넘게 이어지면 Actions 탭에서 '연결점검'을 실행해 로그를 "
+                 "Claude 에게 보여 주세요." + (f" ({' / '.join(why)})" if why else ""))]
+
+    out: list[tuple[str, str]] = []
+    net = [x for x in temp if is_net(errors[x])]
+    if net:
+        if retry_needed and attempt == 0:
+            t = (f"이번 확인({now:%H:%M}) 때 GitHub 서버에서 공공데이터포털에 접속하지 못했습니다. GitHub 이 배정하는 "
+                 "해외 서버 가운데 일부에서 생기는 일이라, 곧 다른 서버에서 다시 받아 옵니다.")
+        elif retry_needed:
+            t = (f"{now:%H:%M}에 다른 서버에서 다시 받으려 했지만 이 서버도 공공데이터포털에 접속되지 않아, "
+                 "곧 또 다른 서버에서 받아 옵니다.")
+        else:
+            t = (f"{now:%H:%M}까지 서버를 바꿔 가며 {attempt + 1}번 시도했지만 공공데이터포털에 접속되지 않았습니다. "
+                 "다음 정기 확인 때 다시 받아 옵니다.")
+        if hours >= 1:
+            t += f" {when(since, now)}부터 {int(hours)}시간째 이어지고 있습니다."
+        t += " 이미 모아 둔 공고는 그대로 보이고, 빠진 시간대는 다시 받아 올 때 채워집니다."
+        out.append(("warn", f"{names(net)}: {t} ({errors[net[0]].msg})"))
+    for x in temp:
+        if x not in net:
+            other_ok = any(o != x and o not in errors for o in sources)
+            out.append(explain(errors[x], x, other_ok))
+    return out
+
+
 # ---------------------------------------------------------------------------
 # 실행: 수집
 # ---------------------------------------------------------------------------
@@ -835,6 +949,13 @@ def fmt_short(v: str) -> str:
 def run_collect(rescan: bool) -> int:
     now = now_kst()
     status = {"checked_at": iso(now), "level": "ok", "messages": [], "counts": {}, "sources": {}, "mode": "rescan" if rescan else "collect"}
+    attempt = retry_attempt()
+    if attempt:
+        status["attempt"] = attempt
+    # 지난 실행부터 이어지는 '공고를 못 받아 온' 기록(언제부터·몇 번째)
+    prev_trouble = load_prev_status().get("trouble")
+    if not (isinstance(prev_trouble, dict) and from_iso(str(prev_trouble.get("since", "")))):
+        prev_trouble = None
 
     def note(level: str, text: str) -> None:
         status["messages"].append({"level": level, "text": text})
@@ -849,6 +970,8 @@ def run_collect(rescan: bool) -> int:
         note("error", str(e))
         prev = load_store().get("meta", {})
         status["sources"] = {k: {"until": v.get("until", "")} for k, v in prev.get("sources", {}).items()}
+        if prev_trouble:
+            status["trouble"] = prev_trouble
         write_status(status)
         step_summary(["## 나라장터 수집 결과", "", f"❌ {e}"])
         return 1
@@ -880,6 +1003,8 @@ def run_collect(rescan: bool) -> int:
         note("error", "인증키가 없습니다. 저장소 Settings → Secrets and variables → Actions 에 "
                       "이름 G2B_API_KEY 로 공공데이터포털 '일반 인증키'를 등록하세요.")
         status["sources"] = {k: {"until": v.get("until", "")} for k, v in meta.get("sources", {}).items()}
+        if prev_trouble:
+            status["trouble"] = prev_trouble
         write_status(status)
         step_summary(["## 나라장터 수집 결과", "", "❌ 인증키(G2B_API_KEY)가 등록되지 않았습니다."])
         return 1
@@ -892,6 +1017,17 @@ def run_collect(rescan: bool) -> int:
     new_items: list[dict] = []
     lookback = timedelta(days=cfg["lookback_days"])
 
+    # 이 서버에서 공공데이터포털에 접속이 되는지 먼저 짧게 확인한다(막힌 서버면 1분 안에 멈춤).
+    blocked: ApiError | None = None
+    t_probe = time.time()
+    probe_err = probe_connection()
+    if probe_err:
+        blocked = ApiError("temporary", "net", api.scrub(f"연결 실패({probe_err})"))
+        log(f"공공데이터포털 접속 확인: 실패 ({round(time.time() - t_probe)}초) — {api.scrub(probe_err)}")
+        log("  이 GitHub 서버에서는 접속이 되지 않아 이번에는 API 를 부르지 않습니다.")
+    else:
+        log(f"공공데이터포털 접속 확인: 정상 ({round(time.time() - t_probe, 1)}초)")
+
     for src in sources:
         label = SOURCES[src]["label"]
         prev = meta_sources.get(src, {})
@@ -902,6 +1038,12 @@ def run_collect(rescan: bool) -> int:
         else:
             begin = max(until - OVERLAP, now - lookback)
         windows = split_windows(begin, now)
+        if blocked is not None:
+            # 접속이 안 되는 서버: 이 구간은 '어디까지 모았는지' 표시를 그대로 두어 다음 실행이 다시 받는다
+            errors[src] = blocked
+            results[src] = {"fetched": 0, "unique": 0, "new": 0, "updated": 0, "dropped": 0}
+            log(f"■ {label}: 접속이 안 돼 건너뜁니다 ({fmt_q(begin)} ~ {fmt_q(now)} 은 다음 실행에서 받습니다)")
+            continue
         fetcher = SourceFetcher(api, src, prev.get("api", ""))
         log(f"■ {label}: {fmt_q(begin)} ~ {fmt_q(now)} ({len(windows)}구간{' · 처음부터 훑기' if backfill else ''})")
         raw_all: list[dict] = []
@@ -912,6 +1054,8 @@ def run_collect(rescan: bool) -> int:
             except ApiError as e:
                 errors[src] = e
                 log(f"  {fmt_q(wb)}~{fmt_q(we)} 실패: {e.category} {e.code} {api.scrub(e.msg)}")
+                if is_net(e):
+                    blocked = e  # 같은 서버에서는 다른 쪽도 접속이 안 되므로 기다리지 않고 건너뛴다
                 break
             raw_all.extend(got)
             reached = we
@@ -939,8 +1083,20 @@ def run_collect(rescan: bool) -> int:
                       f"② {names} 활용신청이 승인 상태인지 확인하세요. 신청·발급 직후라면 1~2시간 뒤 다시 실행하세요.")
     else:
         for src, e in errors.items():
+            if e.category == "temporary":
+                continue  # 접속 안 됨·서버 일시 오류는 아래에서 한꺼번에 안내
             other_ok = any(o != src and o not in errors for o in sources)
             level, text = explain(e, src, other_ok)
+            note(level, text)
+
+    # 공고를 받아 오지 못한 일(접속 안 됨·서버 일시 오류): 언제부터 이어지는지 남기고, 오래가면 빨간 안내로
+    temp = [x for x in sources if x in errors and errors[x].category == "temporary"]
+    retry_needed = any(is_net(errors[x]) for x in temp) and attempt < MAX_RETRY_RUNS
+    trouble = None
+    if temp:
+        trouble = {"since": prev_trouble["since"] if prev_trouble else iso(now),
+                   "n": (int(prev_trouble.get("n") or 0) if prev_trouble else 0) + 1}
+        for level, text in trouble_notes(temp, errors, trouble, now, attempt, retry_needed, sources):
             note(level, text)
 
     # 사전규격 수집을 껐으면 저장된 사전규격은 정리
@@ -1000,13 +1156,28 @@ def run_collect(rescan: bool) -> int:
     status["sources"] = {src: {"until": new_meta["sources"].get(src, {}).get("until", "")} for src in sources}
     status["api_calls"] = api.calls
     status["new_ids"] = [f"{it['k']}:{it['id']}" for it in new_items][:200]
+    if trouble:
+        status["trouble"] = trouble
+    if retry_needed:
+        status["retry_next"] = attempt + 1
     if not status["messages"]:
         status["messages"].append({"level": "ok", "text": "정상 수집"})
     write_status(status)
 
+    # 워크플로에 알리기: 접속이 안 됐으면 새 서버에서 다시 받도록
+    gh_out = os.environ.get("GITHUB_OUTPUT")
+    if gh_out:
+        with open(gh_out, "a", encoding="utf-8") as fp:
+            fp.write(f"retry_needed={'true' if retry_needed else 'false'}\n")
+            fp.write(f"next_attempt={attempt + 1}\n")
+
     # GitHub 실행 화면 요약
     lines = ["## 나라장터 수집 결과", "",
-             f"- 실행 시각: {now.strftime('%Y-%m-%d %H:%M')} (한국시간) · API 호출 {api.calls}회"]
+             f"- 실행 시각: {now.strftime('%Y-%m-%d %H:%M')} (한국시간) · API 호출 {api.calls}회"
+             + (f" · 다른 서버에서 다시 받기 {attempt}/{MAX_RETRY_RUNS}번째" if attempt else "")]
+    if retry_needed:
+        lines.append(f"- 🔁 이 서버에서 공공데이터포털에 접속되지 않아, 새 GitHub 서버에서 다시 받도록 예약합니다"
+                     f" ({attempt + 1}/{MAX_RETRY_RUNS}번째).")
     for src in sources:
         c = status["counts"][src]
         lines.append(f"- {SOURCES[src]['label']}: 받은 공고 {c.get('fetched', 0)}건 → 조건에 맞아 보관 중 {c['kept']}건"
@@ -1022,6 +1193,8 @@ def run_collect(rescan: bool) -> int:
             lines.append(f"| {SOURCES[it['k']]['label']} | {it['title'].replace('|', '/')} | {org} | {fmt_short(it.get('close', ''))} |")
     step_summary(lines)
     log(f"끝: API 호출 {api.calls}회, 보관 중 {len(items)}건")
+    if retry_needed:
+        log(f"접속이 안 돼, 새 GitHub 서버에서 다시 받도록 워크플로에 알립니다 ({attempt + 1}/{MAX_RETRY_RUNS}번째).")
     return 1 if status["level"] == "error" else 0
 
 
@@ -1050,6 +1223,16 @@ def run_diagnose() -> int:
         return 1
     log(f"인증키: 등록됨 (길이 {len(normalize_key(key))}자, {'Encoding 형태 → 자동 변환' if '%' in key else 'Decoding 형태'})")
     api = Api(key)
+    host = urllib.parse.urlsplit(API_BASE).hostname or API_BASE
+    t0 = time.time()
+    perr = probe_connection()
+    if perr:
+        log(f"접속 확인: {host} 에 접속되지 않습니다 ({round(time.time() - t0)}초) — {api.scrub(perr)}")
+        log("  GitHub 이 배정한 이 서버에서만 막혔을 수 있습니다(해외 서버 가운데 일부에서 생기는 일).")
+        log("  몇 분 뒤 '연결점검'을 한 번 더 실행해 보세요. 여러 번 해도 같으면 이 로그를 Claude 에게 보여 주세요.")
+        log("=" * 64)
+        return 1
+    log(f"접속 확인: {host} 정상 ({round(time.time() - t0, 1)}초)")
     ok_all = True
     begin = now - timedelta(days=1)
     for src in ("bid", "pre"):
