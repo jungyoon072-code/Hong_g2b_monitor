@@ -5,16 +5,16 @@
  "config_hash": "05cd50120194",
  "keep_days": 90,
  "lookback_days": 30,
- "saved_at": "2026-12-18T11:00+09:00",
+ "saved_at": "2026-12-18T12:00+09:00",
  "site_title": "나라장터 연구용역 모니터링",
  "sources": {
   "bid": {
    "api": "/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02|ServiceKey",
-   "until": "2026-12-18T11:00+09:00"
+   "until": "2026-12-18T12:00+09:00"
   },
   "pre": {
    "api": "/1230000/ao/HrcspSsstndrdInfoService/getPublicPrcureThngInfoServc|ServiceKey",
-   "until": "2026-12-18T11:00+09:00"
+   "until": "2026-12-18T12:00+09:00"
   }
  },
  "version": 1,
@@ -74,6 +74,7 @@
  }
 },
 "items": [
+{"bids":[],"budget":252210000,"chg":"2026-12-18T11:43+09:00","close":"2026-12-23T23:59+09:00","cls":[],"dem":"보건복지부","files":[{"n":"규격서 1","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00317668&fileType=BFDTL&fileSeq=1"}],"id":"R26BD00317668","k":"pre","m":{"a":["보건복지부"],"k":[],"mk":[]},"org":"조달청 대전지방조달청","pc":"","posted":"2026-12-18T11:43+09:00","seen":"2026-12-18T12:00+09:00","sw":false,"title":"2026년도 보건복지부 기타공공기관 경영실적 평가 및 2027년도 평가편람 개선 연구","upd":"","url":"https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo=R26BD00317668"},
 {"award":"협상에의한계약-협상에 의한 낙찰자 결정","budget":205860400,"close":"2026-12-31T10:00+09:00","cls":["연구조사서비스","학술연구서비스","보건복지연구조사서비스","일반용역"],"dem":"성평등가족부","files":[{"n":"공고서","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01912023&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"},{"n":"입찰공고서 국가_협상_1169 중소+수평+공가.pdf","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01912023&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"}],"id":"R26BK01912023","k":"bid","kindnm":"등록공고","m":{"a":["성평등가족부"],"k":[],"mk":[]},"method":"제한경쟁","open":"2026-12-31T11:00+09:00","ord":"000","org":"조달청 서울지방조달청","pc":"","posted":"2026-12-18T10:55+09:00","posted0":"2026-12-18T10:55+09:00","pre":"R26BD00315461","price":185454545,"re":false,"seen":"2026-12-18T11:00+09:00","title":"2027년 특정성별영향평가 운영 위탁사업","upd":"","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01912023&bidPbancOrd=000","why":""},
 {"award":"협상에의한계약-협상에 의한 낙찰자 결정","budget":307124200,"close":"2026-12-31T10:00+09:00","cls":["연구조사서비스","학술연구서비스","인력개발및교육연구조사서비스","일반용역"],"dem":"공소청","files":[{"n":"공고서","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01911648&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"},{"n":"입찰공고서(긴급)-1169+일반 공불+수요기관평가).pdf","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01911648&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"}],"id":"R26BK01911648","k":"bid","kindnm":"등록공고","m":{"a":["공소청"],"k":[],"mk":[]},"method":"일반경쟁","open":"2026-12-31T11:00+09:00","ord":"000","org":"조달청 서울지방조달청","pc":"","posted":"2026-12-18T10:55+09:00","posted0":"2026-12-18T10:55+09:00","pre":"R26BD00314331","price":276818182,"re":false,"seen":"2026-12-18T11:00+09:00","title":"2027년도 형사법무직 5급 승진 관리역량평가 운영","upd":"","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01911648&bidPbancOrd=000","why":""},
 {"bids":[],"budget":42000000,"chg":"2026-12-17T17:54+09:00","close":"2026-12-22T23:59+09:00","cls":[],"dem":"국민권익위원회","files":[{"n":"규격서 1","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00317474&fileType=BFDTL&fileSeq=1"}],"id":"R26BD00317474","k":"pre","m":{"a":["국민권익위원회"],"k":[],"mk":[]},"org":"국민권익위원회","pc":"","posted":"2026-12-17T17:54+09:00","seen":"2026-12-17T18:00+09:00","sw":false,"title":"2027년 청렴컨설팅 심층진단·분석","upd":"","url":"https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo=R26BD00317474"},
