@@ -5,16 +5,16 @@
  "config_hash": "05cd50120194",
  "keep_days": 90,
  "lookback_days": 30,
- "saved_at": "2026-12-22T18:00+09:00",
+ "saved_at": "2026-12-23T00:00+09:00",
  "site_title": "나라장터 연구용역 모니터링",
  "sources": {
   "bid": {
    "api": "/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02|ServiceKey",
-   "until": "2026-12-22T18:00+09:00"
+   "until": "2026-12-23T00:00+09:00"
   },
   "pre": {
    "api": "/1230000/ao/HrcspSsstndrdInfoService/getPublicPrcureThngInfoServc|ServiceKey",
-   "until": "2026-12-22T18:00+09:00"
+   "until": "2026-12-23T00:00+09:00"
   }
  },
  "version": 1,
@@ -74,6 +74,7 @@
  }
 },
 "items": [
+{"bids":[],"budget":161260000,"chg":"2026-12-22T23:24+09:00","close":"2026-12-27T23:59+09:00","cls":[],"dem":"서울시설공단","files":[{"n":"규격서 1","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318929&fileType=BFDTL&fileSeq=1"},{"n":"규격서 2","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318929&fileType=BFDTL&fileSeq=2"}],"id":"R26BD00318929","k":"pre","m":{"a":[],"k":["심리"],"mk":[]},"org":"서울시설공단","pc":"","posted":"2026-12-22T23:24+09:00","seen":"2026-12-23T00:00+09:00","sw":false,"title":"2027~2028년 심리상담 및 직무스트레스 조사용역","upd":"","url":"https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo=R26BD00318929"},
 {"bids":[],"budget":161494080,"chg":"2026-12-22T17:38+09:00","close":"2026-12-27T23:59+09:00","cls":[],"dem":"과학기술정보통신부 우정사업본부 서울지방우정청","files":[{"n":"규격서 1","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318857&fileType=BFDTL&fileSeq=1"},{"n":"규격서 2","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318857&fileType=BFDTL&fileSeq=2"}],"id":"R26BD00318857","k":"pre","m":{"a":[],"k":[],"mk":["위험성평가"]},"org":"과학기술정보통신부 우정사업본부 서울지방우정청","pc":"","posted":"2026-12-22T17:38+09:00","seen":"2026-12-22T18:00+09:00","sw":false,"title":"서울지방우정청 안전관리업무 및 위험성평가 위탁용역","upd":"","url":"https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo=R26BD00318857"},
 {"bids":[],"budget":554490000,"chg":"2026-12-22T16:48+09:00","close":"2026-12-27T23:59+09:00","cls":[],"dem":"보건복지부","files":[{"n":"규격서 1","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00318821&fileType=BFDTL&fileSeq=1"}],"id":"R26BD00318821","k":"pre","m":{"a":["보건복지부"],"k":[],"mk":[]},"org":"조달청","pc":"","posted":"2026-12-22T16:48+09:00","seen":"2026-12-22T17:00+09:00","sw":false,"title":"2027년 의료서비스 경험조사","upd":"","url":"https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo=R26BD00318821"},
 {"award":"수의시담-일반경쟁->수의","budget":142381600,"close":"2026-12-28T15:00+09:00","cls":["연구조사서비스","학술연구서비스","기타연구조사서비스","일반용역"],"dem":"성평등가족부","files":[],"id":"R26BK01917682","k":"bid","kindnm":"재공고","m":{"a":["성평등가족부"],"k":[],"mk":[]},"method":"수의계약","open":"2026-12-28T16:00+09:00","ord":"000","org":"조달청 서울지방조달청","pc":"","posted":"2026-12-22T12:32+09:00","posted0":"2026-12-22T12:32+09:00","pre":"R26BD00288050","price":128181818,"re":true,"seen":"2026-12-22T13:00+09:00","title":"2027년 성평등정책전략센터 운영","upd":"","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01917682&bidPbancOrd=000","why":""},
