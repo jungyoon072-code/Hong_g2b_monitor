@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T11:39+09:00",
+ "checked_at": "2026-12-22T12:00+09:00",
  "level": "ok",
  "messages": [
   {
@@ -9,16 +9,16 @@
  ],
  "counts": {
   "bid": {
-   "fetched": 242,
-   "unique": 234,
+   "fetched": 253,
+   "unique": 245,
    "new": 0,
    "updated": 0,
    "dropped": 0,
    "kept": 76
   },
   "pre": {
-   "fetched": 96,
-   "unique": 96,
+   "fetched": 101,
+   "unique": 101,
    "new": 0,
    "updated": 0,
    "dropped": 0,
@@ -27,10 +27,10 @@
  },
  "sources": {
   "bid": {
-   "until": "2026-12-22T11:39+09:00"
+   "until": "2026-12-22T12:00+09:00"
   },
   "pre": {
-   "until": "2026-12-22T11:39+09:00"
+   "until": "2026-12-22T12:00+09:00"
   }
  },
  "mode": "collect",
