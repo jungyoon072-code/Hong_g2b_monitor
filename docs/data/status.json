@@ -1,24 +1,28 @@
 {
- "checked_at": "2026-12-29T19:00+09:00",
- "level": "ok",
+ "checked_at": "2026-12-29T20:00+09:00",
+ "level": "warn",
  "messages": [
   {
-   "level": "ok",
-   "text": "정상 수집"
+   "level": "warn",
+   "text": "입찰공고: 공공데이터포털 서버가 잠시 응답하지 않았습니다 응답을 해석할 수 없음: <!DOCTYPE html> <html lang=\"ko\"> <head> <meta charset=\"UTF-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <me. 다음 실행 때 빠진 구간부터 이어서 모읍니다."
+  },
+  {
+   "level": "warn",
+   "text": "사전규격: 공공데이터포털 서버가 잠시 응답하지 않았습니다 응답을 해석할 수 없음: <!DOCTYPE html> <html lang=\"ko\"> <head> <meta charset=\"UTF-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <me. 다음 실행 때 빠진 구간부터 이어서 모읍니다."
   }
  ],
  "counts": {
   "bid": {
-   "fetched": 567,
-   "unique": 544,
+   "fetched": 0,
+   "unique": 0,
    "new": 0,
    "updated": 0,
    "dropped": 0,
    "kept": 91
   },
   "pre": {
-   "fetched": 158,
-   "unique": 158,
+   "fetched": 0,
+   "unique": 0,
    "new": 0,
    "updated": 0,
    "dropped": 0,
@@ -27,13 +31,17 @@
  },
  "sources": {
   "bid": {
-   "until": "2026-12-29T19:00+09:00"
+   "until": "2026-12-29T18:00+09:00"
   },
   "pre": {
-   "until": "2026-12-29T19:00+09:00"
+   "until": "2026-12-29T18:00+09:00"
   }
  },
  "mode": "collect",
- "api_calls": 2,
- "new_ids": []
+ "api_calls": 8,
+ "new_ids": [],
+ "trouble": {
+  "since": "2026-12-29T20:00+09:00",
+  "n": 1
+ }
 }
