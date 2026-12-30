@@ -5,16 +5,16 @@
  "config_hash": "05cd50120194",
  "keep_days": 90,
  "lookback_days": 30,
- "saved_at": "2026-12-30T07:02+09:00",
+ "saved_at": "2026-12-30T11:00+09:00",
  "site_title": "나라장터 연구용역 모니터링",
  "sources": {
   "bid": {
    "api": "/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02|ServiceKey",
-   "until": "2026-12-30T07:02+09:00"
+   "until": "2026-12-30T11:00+09:00"
   },
   "pre": {
    "api": "/1230000/ao/HrcspSsstndrdInfoService/getPublicPrcureThngInfoServc|ServiceKey",
-   "until": "2026-12-30T07:02+09:00"
+   "until": "2026-12-30T11:00+09:00"
   }
  },
  "version": 1,
@@ -74,6 +74,8 @@
  }
 },
 "items": [
+{"bids":[],"budget":433578000,"chg":"2026-12-30T10:58+09:00","close":"2027-01-04T23:59+09:00","cls":[],"dem":"교육부 국립특수교육원","files":[{"n":"규격서 1","u":"https://www.g2b.go.kr/pn/pnz/pnza/UntyAtchFile/downloadFile.do?bfSpecRegNo=R26BD00321046&fileType=BFDTL&fileSeq=1"}],"id":"R26BD00321046","k":"pre","m":{"a":["교육부"],"k":[],"mk":[]},"org":"조달청","pc":"","posted":"2026-12-30T10:58+09:00","seen":"2026-12-30T11:00+09:00","sw":false,"title":"기초학습능력검사 개정 연구(4/4년)","upd":"","url":"https://www.g2b.go.kr/link/PRVA004_02/single/?bfSpecRegNo=R26BD00321046"},
+{"award":"수의시담-수의시담","budget":3646000000,"close":"2026-12-30T12:00+09:00","cls":["연구조사서비스","학술연구서비스","지식재산및특허연구조사서비스","일반용역"],"dem":"지식재산처","files":[{"n":"2027년 특허빅데이터 기반 지식재산범죄 수사 사업 과업지시서.hwpx","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01929848&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"}],"id":"R26BK01929848","k":"bid","kindnm":"등록공고","m":{"a":[],"k":["범죄"],"mk":[]},"method":"수의계약","open":"2026-12-30T13:00+09:00","ord":"000","org":"지식재산처","pc":"","posted":"2026-12-30T10:57+09:00","posted0":"2026-12-30T10:57+09:00","pre":"","price":3314545455,"re":false,"seen":"2026-12-30T11:00+09:00","title":"2027년 특허빅데이터 기반 지식재산범죄 수사 사업","upd":"","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01929848&bidPbancOrd=000","why":""},
 {"award":"협상에의한계약-협상에 의한 낙찰자 결정","budget":161260000,"close":"2027-01-19T10:00+09:00","cls":["행사관리 및 기타 사업 지원서비스","기타","기타사업지원서비스","일반용역"],"dem":"서울시설공단","files":[{"n":"공고서","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928906&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"},{"n":"1. 공고문_2027~2028년 심리상담 및 직무스트레스 조사용역.pdf","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928906&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"},{"n":"2. 과업내용서(2027~28년 심리상담 및 직무스트레스 조사용역).hwp","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928906&bidPbancOrd=000&fileType=&fileSeq=3&prcmBsneSeCd=03"},{"n":"3. 제안요청서(2027~28년 심리상담 및 직무스트레스 조사용역).hwp","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928906&bidPbancOrd=000&fileType=&fileSeq=4&prcmBsneSeCd=03"},{"n":"4. 근로자권리보호이행서약서등.hwp","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928906&bidPbancOrd=000&fileType=&fileSeq=5&prcmBsneSeCd=03"},{"n":"5. 단가내역서_ 산출기초조사서.xls","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928906&bidPbancOrd=000&fileType=&fileSeq=6&prcmBsneSeCd=03"},{"n":"6) 공공기관 사칭 범죄 주의 안내문.pdf","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01928906&bidPbancOrd=000&fileType=&fileSeq=7&prcmBsneSeCd=03"}],"id":"R26BK01928906","k":"bid","kindnm":"등록공고","m":{"a":[],"k":["심리"],"mk":[]},"method":"제한경쟁","open":"2027-01-19T11:00+09:00","ord":"000","org":"서울시설공단","pc":"","posted":"2026-12-29T17:09+09:00","posted0":"2026-12-29T17:09+09:00","pre":"R26BD00318929","price":146600000,"re":true,"seen":"2026-12-29T18:00+09:00","title":"2027~2028년 심리상담 및 직무스트레스 조사용역","upd":"","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01928906&bidPbancOrd=000","why":""},
 {"award":"협상에의한계약-협상에 의한 낙찰자 결정","budget":161260000,"close":"2027-01-19T10:00+09:00","cls":["행사관리 및 기타 사업 지원서비스","기타","기타사업지원서비스","일반용역"],"dem":"서울시설공단","files":[],"id":"R26BK01926270","k":"bid","kindnm":"취소공고","m":{"a":[],"k":["심리"],"mk":[]},"method":"제한경쟁","open":"2027-01-19T11:00+09:00","ord":"001","org":"서울시설공단","pc":"","posted":"2026-12-29T16:46+09:00","posted0":"2026-12-28T17:48+09:00","pre":"R26BD00318929","price":146600000,"re":false,"seen":"2026-12-28T18:00+09:00","title":"2027~2028년 심리상담 및 직무스트레스 조사용역","upd":"2026-12-29T17:00+09:00","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01926270&bidPbancOrd=001","why":"[취소공고] 2027~2028년 심리상담 및 직무스트레스 조사용역"},
 {"award":"협상에의한계약-협상에 의한 낙찰자 결정","budget":252210000,"close":"2027-01-12T10:00+09:00","cls":["연구조사서비스","학술연구서비스","보건복지연구조사서비스","일반용역"],"dem":"보건복지부","files":[{"n":"공고서","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01927417&bidPbancOrd=000&fileType=&fileSeq=1&prcmBsneSeCd=03"},{"n":"공고서_국가_제한_학술연구_1169_공동이행_수요기관평가_R26BK01927417-000.pdf","u":"https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01927417&bidPbancOrd=000&fileType=&fileSeq=2&prcmBsneSeCd=03"}],"id":"R26BK01927417","k":"bid","kindnm":"등록공고","m":{"a":["보건복지부"],"k":[],"mk":[]},"method":"제한경쟁","open":"2027-01-12T11:00+09:00","ord":"000","org":"조달청 대전지방조달청","pc":"","posted":"2026-12-29T12:20+09:00","posted0":"2026-12-29T12:20+09:00","pre":"R26BD00317668","price":227272727,"re":false,"seen":"2026-12-29T12:29+09:00","title":"2026년도 보건복지부 기타공공기관 경영실적 평가 및 2027년도 평가편람 개선 연구","upd":"","url":"https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=R26BK01927417&bidPbancOrd=000","why":""},
